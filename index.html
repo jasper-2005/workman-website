@@ -1,1 +1,4043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A7A42" />
+<title>Workman NG — Trusted Artisans in Abuja, FCT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --emerald-primary: #0A7A42;
+    --emerald-dark: #06542D;
+    --emerald-light: #E7F5ED;
+    --emerald-container: #C8EBD7;
+    --amber-accent: #FFC107;
+    --amber-dark: #B38300;
+    --amber-container: #FFF4CC;
+    --on-amber: #261C00;
+    --white: #FFFFFF;
+    --soft-surface: #F6FAF7;
+    --surface-variant: #EAF2ED;
+    --outline: #CDE0D5;
+    --dark-ink: #101C16;
+    --muted-ink: #3B4D44;
+    --verified-blue: #0284C7;
+    --verified-bg: #E0F2FE;
+    --status-green: #15803D;
+    --status-amber: #D97706;
+    --status-red: #DC2626;
+    --error-bg: #FEE2E2;
+    --shadow-sm: 0 1px 3px rgba(16, 28, 22, 0.06), 0 1px 2px rgba(16, 28, 22, 0.04);
+    --shadow-md: 0 6px 18px rgba(16, 28, 22, 0.08);
+    --shadow-lg: 0 16px 40px rgba(16, 28, 22, 0.14);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --app-max-width: 520px;
+    --bottom-nav-h: 68px;
+  }
 
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #EFF4F1;
+    color: var(--dark-ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  a {
+    color: var(--emerald-primary);
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  h1, h2, h3, h4, h5, p {
+    margin: 0;
+  }
+
+  /* App Shell */
+  .app-shell {
+    max-width: var(--app-max-width);
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--white);
+    box-shadow: 0 0 0 1px rgba(10, 122, 66, 0.06), 0 12px 42px rgba(16, 28, 22, 0.08);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      padding: 16px 0;
+    }
+    .app-shell {
+      min-height: calc(100vh - 32px);
+      border-radius: 26px;
+      overflow: hidden;
+    }
+    .bottom-nav {
+      border-radius: 0 0 26px 26px;
+    }
+  }
+
+  .app-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(var(--bottom-nav-h) + 18px);
+  }
+
+  .app-content.no-nav {
+    padding-bottom: 24px;
+  }
+
+  /* Top Bars */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: 60px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--white);
+    border-bottom: 1px solid var(--outline);
+  }
+
+  .topbar-emerald {
+    background: var(--emerald-primary);
+    color: var(--white);
+    border-bottom: none;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .topbar-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    background: rgba(16, 28, 22, 0.06);
+  }
+
+  .topbar-emerald .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Logo trigger (long-press for secret /admin) */
+  .logo-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    cursor: pointer;
+    padding: 4px 6px 4px 2px;
+    border-radius: 12px;
+    min-height: 48px;
+  }
+
+  .logo-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--emerald-primary);
+    border: 2px solid var(--amber-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .topbar-emerald .logo-badge {
+    background: var(--emerald-dark);
+    border-color: var(--amber-accent);
+  }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+    color: var(--dark-ink);
+    line-height: 1.1;
+  }
+
+  .topbar-emerald .logo-text {
+    color: var(--white);
+  }
+
+  .logo-sub {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted-ink);
+  }
+
+  .topbar-emerald .logo-sub {
+    color: #D9F2E4;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 45;
+    width: 100%;
+    height: var(--bottom-nav-h);
+    background: var(--white);
+    border-top: 1px solid var(--outline);
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -4px 16px rgba(16, 28, 22, 0.05);
+  }
+
+  .nav-item {
+    flex: 1;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--muted-ink);
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.15s ease;
+    position: relative;
+  }
+
+  .nav-item .nav-pill {
+    width: 52px;
+    height: 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .nav-item.active {
+    color: var(--emerald-primary);
+  }
+
+  .nav-item.active .nav-pill {
+    background: var(--emerald-light);
+  }
+
+  /* Layout helpers */
+  .page-pad {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+  .stack-md { display: flex; flex-direction: column; gap: 12px; }
+  .stack-lg { display: flex; flex-direction: column; gap: 18px; }
+
+  .row { display: flex; align-items: center; gap: 10px; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .flex-1 { flex: 1; min-width: 0; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* Typography */
+  .h-display { font-family: var(--font-display); font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.4px; }
+  .h-md { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .h-sm { font-family: var(--font-display); font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .label-strong { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+  .muted { color: var(--muted-ink); }
+  .tiny { font-size: 12px; line-height: 1.35; }
+  .xs { font-size: 11px; line-height: 1.3; }
+
+  /* Cards & Surfaces */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-soft {
+    background: var(--soft-surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+
+  .card-emerald {
+    background: var(--emerald-light);
+    border: 1px solid var(--emerald-container);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+
+  .card-amber {
+    background: var(--amber-container);
+    border: 1px solid var(--amber-accent);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    color: var(--on-amber);
+  }
+
+  .card-danger {
+    background: var(--error-bg);
+    border: 1px solid #FCA5A5;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    color: #7F1D1D;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, var(--emerald-primary) 0%, var(--emerald-dark) 100%);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-banner .hero-deco {
+    position: absolute;
+    right: -12px;
+    bottom: -14px;
+    width: 140px;
+    height: 140px;
+    opacity: 0.14;
+    pointer-events: none;
+  }
+
+  /* Buttons */
+  .btn {
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+    text-align: center;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .btn-block { width: 100%; }
+
+  .btn-primary {
+    background: var(--emerald-primary);
+    color: var(--white);
+    box-shadow: 0 2px 6px rgba(10, 122, 66, 0.24);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--emerald-dark); }
+
+  .btn-amber {
+    background: var(--amber-accent);
+    color: var(--on-amber);
+  }
+  .btn-amber:hover:not(:disabled) { background: #F5B500; }
+
+  .btn-outline {
+    background: var(--white);
+    color: var(--dark-ink);
+    border: 1.5px solid var(--outline);
+  }
+  .btn-outline:hover:not(:disabled) { background: var(--soft-surface); border-color: var(--emerald-primary); }
+
+  .btn-emerald-outline {
+    background: var(--white);
+    color: var(--emerald-primary);
+    border: 1.5px solid var(--emerald-primary);
+  }
+  .btn-emerald-outline:hover:not(:disabled) { background: var(--emerald-light); }
+
+  .btn-danger {
+    background: var(--status-red);
+    color: var(--white);
+  }
+  .btn-danger:hover:not(:disabled) { background: #B91C1C; }
+
+  .btn-sm {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .btn-note {
+    font-size: 11.5px;
+    color: var(--muted-ink);
+    text-align: center;
+    margin-top: 5px;
+    font-weight: 500;
+  }
+
+  /* Forms */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--dark-ink);
+  }
+
+  .input, .select, .textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--outline);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--dark-ink);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--emerald-primary);
+    box-shadow: 0 0 0 3px rgba(10, 122, 66, 0.12);
+  }
+
+  .textarea {
+    min-height: 88px;
+    resize: vertical;
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-wrap .input-leading {
+    position: absolute;
+    left: 12px;
+    color: var(--muted-ink);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-wrap .input.has-leading {
+    padding-left: 40px;
+  }
+
+  .input-wrap .input.has-trailing {
+    padding-right: 48px;
+  }
+
+  .input-wrap .input-trailing {
+    position: absolute;
+    right: 2px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-ink);
+    border-radius: 8px;
+  }
+
+  /* Horizontal Chips & Scroll Strips */
+  .h-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .h-scroll::-webkit-scrollbar { display: none; }
+
+  .chip {
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--outline);
+    background: var(--white);
+    color: var(--dark-ink);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+
+  .chip.active {
+    background: var(--emerald-primary);
+    border-color: var(--emerald-primary);
+    color: var(--white);
+  }
+
+  .chip.chip-light.active {
+    background: var(--emerald-light);
+    border-color: var(--emerald-primary);
+    color: var(--emerald-dark);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .badge-emerald { background: var(--emerald-light); color: var(--emerald-dark); }
+  .badge-amber { background: var(--amber-container); color: var(--on-amber); }
+  .badge-blue { background: var(--verified-bg); color: var(--verified-blue); }
+  .badge-red { background: var(--error-bg); color: var(--status-red); }
+  .badge-gray { background: var(--surface-variant); color: var(--muted-ink); }
+  .badge-solid-green { background: var(--status-green); color: var(--white); }
+  .badge-solid-amber { background: var(--amber-accent); color: var(--on-amber); }
+
+  /* Popular Categories 2-column grid (fixed non-clipping spacing) */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cat-tile {
+    min-height: 68px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--soft-surface);
+    border: 1.5px solid var(--outline);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    width: 100%;
+  }
+
+  .cat-tile:hover {
+    border-color: var(--emerald-primary);
+    background: var(--emerald-light);
+  }
+
+  .cat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--white);
+    border: 1px solid var(--outline);
+    color: var(--emerald-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cat-label {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--dark-ink);
+    line-height: 1.25;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: var(--emerald-light);
+    color: var(--emerald-dark);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--outline);
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar-lg {
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
+    font-size: 28px;
+  }
+
+  /* Segmented Tabs */
+  .seg-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-variant);
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .seg-tab {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 9px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--muted-ink);
+    transition: all 0.15s ease;
+  }
+
+  .seg-tab.active {
+    background: var(--white);
+    color: var(--emerald-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Role Select Cards */
+  .role-card {
+    background: var(--white);
+    border: 2px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-align: left;
+    width: 100%;
+    transition: all 0.15s ease;
+  }
+
+  .role-card.selected {
+    border-color: var(--emerald-primary);
+    background: var(--emerald-light);
+  }
+
+  .role-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--surface-variant);
+    color: var(--emerald-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .role-card.selected .role-icon {
+    background: var(--emerald-primary);
+    color: var(--white);
+  }
+
+  /* Stats Grid */
+  .stat-card {
+    background: var(--soft-surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--dark-ink);
+    word-break: break-word;
+  }
+
+  .stat-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted-ink);
+  }
+
+  /* Wallet Card */
+  .wallet-card {
+    background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-dark));
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Price Breakdown Row */
+  .pb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 13.5px;
+  }
+
+  .pb-divider {
+    height: 1px;
+    background: var(--outline);
+    margin: 8px 0;
+  }
+
+  /* Chat */
+  .chat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    flex: 1;
+  }
+
+  .chat-bubble {
+    max-width: 82%;
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  .chat-bubble.mine {
+    align-self: flex-end;
+    background: var(--emerald-primary);
+    color: var(--white);
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-bubble.theirs {
+    align-self: flex-start;
+    background: var(--surface-variant);
+    color: var(--dark-ink);
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-composer {
+    position: sticky;
+    bottom: 0;
+    background: var(--white);
+    border-top: 1px solid var(--outline);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Empty State */
+  .empty-state {
+    background: var(--soft-surface);
+    border: 1.5px dashed var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 28px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--emerald-light);
+    color: var(--emerald-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gallery-img {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--outline);
+  }
+
+  /* Payment Method Options */
+  .pay-method {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--outline);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+
+  .pay-method.selected {
+    border-color: var(--emerald-primary);
+    background: var(--emerald-light);
+  }
+
+  /* Modal / Sheet */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 28, 22, 0.52);
+    z-index: 90;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  @media (min-width: 600px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+
+  .modal-sheet {
+    background: var(--white);
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  @media (min-width: 600px) {
+    .modal-sheet {
+      border-radius: 22px;
+    }
+  }
+
+  /* Toast */
+  .toast-host {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    z-index: 120;
+    width: calc(100% - 32px);
+    max-width: 460px;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toast {
+    background: var(--dark-ink);
+    color: var(--white);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .toast.error { background: var(--status-red); }
+  .toast.success { background: var(--emerald-dark); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Toggle Switch */
+  .switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .switch-track {
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: #C6D1CC;
+    position: relative;
+    transition: background 0.18s ease;
+    flex-shrink: 0;
+  }
+  .switch-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    transition: transform 0.18s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+  .switch input:checked + .switch-track {
+    background: var(--emerald-primary);
+  }
+  .switch input:checked + .switch-track::after {
+    transform: translateX(20px);
+  }
+
+  /* Star Rating */
+  .star-row {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .star-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #CBD5E1;
+  }
+  .star-btn.on { color: var(--amber-accent); }
+
+  /* Trust list on Auth */
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--dark-ink);
+    font-weight: 500;
+  }
+
+  .trust-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--emerald-light);
+    color: var(--emerald-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Sign-in hero artwork card */
+  .auth-hero-card {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--outline);
+    position: relative;
+    background: linear-gradient(155deg, #06542D 0%, #0A7A42 56%, #138F50 100%);
+    color: var(--white);
+    box-shadow: var(--shadow-md);
+  }
+
+  .auth-hero-caption {
+    padding: 12px 14px;
+    background: linear-gradient(180deg, rgba(6,84,45,0.0) 0%, rgba(6,84,45,0.9) 100%);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--outline);
+    width: 100%;
+  }
+
+  .text-center { text-align: center; }
+  .text-right { text-align: right; }
+  .fw-bold { font-weight: 700; }
+  .fw-semibold { font-weight: 600; }
+  .text-emerald { color: var(--emerald-primary); }
+  .text-red { color: var(--status-red); }
+  .text-amber { color: var(--status-amber); }
+  .text-green { color: var(--status-green); }
+
+  .policy-link-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 6px 0;
+  }
+
+  .link-btn {
+    color: var(--emerald-primary);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: underline;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+  }
+
+  .file-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px dashed var(--emerald-primary);
+    background: var(--emerald-light);
+    color: var(--emerald-dark);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <div id="app-root" style="display:flex;flex-direction:column;flex:1;"></div>
+</div>
+<div id="modal-root"></div>
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // CONSTANTS (Synced with Android Models.kt)
+  // =========================================================================
+  const STORAGE_KEY = "workman_ng_state_v1";
+  const ADMIN_AUTH_KEY = "workman_ng_admin_auth_v1";
+  const PAYSTACK_PAYMENT_URL = "https://paystack.shop/pay/33bpx6ix6n";
+  const PAYSTACK_BOOKING_NOTE = "₦5,000 booking fee will be deducted from your total bill.";
+  const ADMIN_EMAIL = "admin@workman.ng";
+  const ADMIN_MIN_PW = 6;
+
+  const PRICING = {
+    BOOKING_FEE_NGN: 500,
+    PRO_PLAN_PRICE_NGN: 5000,
+    BOOST_PRICE_NGN: 2000,
+    FREE_COMMISSION_PERCENT: 10,
+    PRO_COMMISSION_PERCENT: 8,
+    FREE_MAX_ACTIVE_JOBS: 3
+  };
+
+  const SERVED_CITY = "Abuja, FCT";
+  const ALL_AREAS = "All Areas";
+  const OTHER_ABUJA_AREA = "Other Abuja Area";
+
+  const ABUJA_AREAS = [
+    "Wuse", "Wuse 2", "Maitama", "Asokoro", "Garki",
+    "Central Area", "Utako", "Jabi", "Gwarinpa", "Kubwa",
+    "Lugbe", "Lokogoma", "Apo", "Karu", "Nyanya",
+    "Jahi", "Katampe", "Life Camp", "Kuje", "Gwagwalada",
+    "Bwari", "Mpape", "Durumi", "Wuye", "Dawaki"
+  ];
+
+  const BOOKING_AREA_OPTIONS = [...ABUJA_AREAS, OTHER_ABUJA_AREA];
+
+  const CATEGORIES = [
+    "Plumber", "Electrician", "Carpenter", "Painter", "AC Repair",
+    "Cleaner", "Tiler", "Welder", "Generator Repair", "POP/Screeding"
+  ];
+
+  const NIGERIAN_BANKS = [
+    "GTBank", "Access Bank", "Zenith Bank", "First Bank", "UBA",
+    "OPay", "Kuda Bank", "Moniepoint MFB", "Fidelity Bank", "Stanbic IBTC"
+  ];
+
+  const DATE_SLOTS = ["Today", "Tomorrow", "Sat, Dec 20", "Mon, Dec 22"];
+  const TIME_SLOTS = ["09:00 AM", "11:30 AM", "02:00 PM", "04:30 PM"];
+
+  // =========================================================================
+  // INLINE SVG ICONS (Zero external image/icon dependencies)
+  // =========================================================================
+  const ICONS = {
+    home: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>`,
+    search: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+    calendar: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+    briefcase: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>`,
+    shield: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    back: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`,
+    logout: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>`,
+    swap: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>`,
+    filter: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/></svg>`,
+    pin: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    star: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
+    check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>`,
+    verified: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.8 1.6-.7 3.1L22 14.5l-2.3 2.2.1 3.2-3.1.9-1.5 2.8-3.2-.8-3.2.8-1.5-2.8-3.1-.9.1-3.2L2 14.5l1.3-2.9-.7-3.1 2.8-1.6 1-3.1 3.2.3L12 2zm-1.1 13.7 5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>`,
+    bolt: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>`,
+    chat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    send: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`,
+    phone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>`,
+    lock: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+    mail: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
+    eye: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    eyeOff: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.58 10.58a2 2 0 1 0 2.83 2.83"/><path d="M16.68 16.67A9.77 9.77 0 0 1 12 18c-7 0-10-6-10-6a18.5 18.5 0 0 1 4.18-4.82"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="m2 2 20 20"/></svg>`,
+    card: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>`,
+    bank: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M5 6l7-3 7 3M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>`,
+    ussd: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 10h6M9 14h2M13 14h2M9 18h6"/></svg>`,
+    upload: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>`,
+    ext: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>`,
+    edit: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+    user: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`,
+    gavel: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-7.5 7.5a2.12 2.12 0 1 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>`,
+    wrench: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>`,
+    x: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`
+  };
+
+  function categoryIcon(cat) {
+    const map = {
+      "Plumber": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h12a3 3 0 0 1 3 3v3h-4v-2H7v4H3v-5a3 3 0 0 1 3-3Z"/><path d="M12 12V6"/><path d="M9 6h6"/></svg>`,
+      "Electrician": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>`,
+      "Carpenter": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6 4 4"/><path d="M3 21l9-9"/><path d="m11 5 2-2 8 8-2 2-2-2-5 5-2-2 5-5-4-4Z"/></svg>`,
+      "Painter": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v4"/><rect x="10" y="15" width="4" height="6" rx="1"/></svg>`,
+      "AC Repair": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>`,
+      "Cleaner": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg>`,
+      "Tiler": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>`,
+      "Welder": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M5 5l3 3M19 5l-3 3M4 14h16M7 14v5h10v-5"/><path d="m9 11 3-3 3 3"/></svg>`,
+      "Generator Repair": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>`,
+      "POP/Screeding": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18v4H3zM5 13h14M7 9h10M9 5h6"/></svg>`
+    };
+    return map[cat] || ICONS.wrench;
+  }
+
+  function logoMarkSvg() {
+    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14.5l2 2 4-4.5" stroke="#FFC107" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+
+  // Bespoke field-workers illustration for Sign-In hero (zero external assets)
+  function authFieldWorkersSvg() {
+    return `<svg viewBox="0 0 480 230" width="100%" style="display:block;width:100%;height:auto;" role="img" aria-label="Skilled Nigerian engineers and artisans working in Abuja">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#064A27"/>
+          <stop offset="55%" stop-color="#0A7A42"/>
+          <stop offset="100%" stop-color="#138E50"/>
+        </linearGradient>
+        <linearGradient id="glowAmber" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFC107" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#FFC107" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="480" height="230" fill="url(#skyGrad)"/>
+      <circle cx="395" cy="54" r="68" fill="url(#glowAmber)"/>
+      <!-- Subtle Abuja skyline silhouette -->
+      <path d="M0 155 L0 120 L28 120 L28 100 L64 100 L64 128 L92 128 L92 90 L132 90 L132 135 L178 135 L178 78 L218 78 L218 112 L262 112 L262 84 L304 84 L304 130 L345 130 L345 96 L392 96 L392 124 L430 124 L430 106 L480 106 L480 155 Z" fill="#053F21" opacity="0.45"/>
+      <!-- Blueprint grid lines -->
+      <g stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1">
+        <line x1="0" y1="45" x2="480" y2="45"/>
+        <line x1="0" y1="90" x2="480" y2="90"/>
+        <line x1="120" y1="0" x2="120" y2="180"/>
+        <line x1="240" y1="0" x2="240" y2="180"/>
+        <line x1="360" y1="0" x2="360" y2="180"/>
+      </g>
+      <!-- Center Engineer -->
+      <g transform="translate(192,48)">
+        <rect x="16" y="76" width="64" height="72" rx="18" fill="#E7F5ED"/>
+        <path d="M24 78 L48 112 L72 78 L72 148 L24 148 Z" fill="#FFC107"/>
+        <path d="M38 78 L48 98 L58 78" fill="#E7F5ED"/>
+        <rect x="33" y="106" width="30" height="4" rx="2" fill="#261C00" opacity="0.55"/>
+        <rect x="33" y="122" width="30" height="4" rx="2" fill="#261C00" opacity="0.55"/>
+        <circle cx="48" cy="48" r="22" fill="#704328"/>
+        <path d="M24 44 C24 22 72 22 72 44 Z" fill="#FFC107"/>
+        <rect x="20" y="42" width="56" height="6" rx="3" fill="#F5B500"/>
+        <rect x="44" y="25" width="8" height="16" rx="3" fill="#FFE082"/>
+        <!-- Clipboard -->
+        <rect x="58" y="98" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#06542D" stroke-width="2"/>
+        <line x1="64" y1="108" x2="80" y2="108" stroke="#0A7A42" stroke-width="2"/>
+        <line x1="64" y1="115" x2="77" y2="115" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="64" y1="122" x2="80" y2="122" stroke="#94A3B8" stroke-width="2"/>
+      </g>
+      <!-- Left Electrician / AC Tech -->
+      <g transform="translate(86,66)">
+        <rect x="14" y="64" width="54" height="66" rx="16" fill="#0F172A"/>
+        <circle cx="41" cy="39" r="19" fill="#5D3720"/>
+        <path d="M21 36 C21 17 61 17 61 36 Z" fill="#FFFFFF"/>
+        <rect x="17" y="34" width="48" height="5" rx="2.5" fill="#E2E8F0"/>
+        <!-- Lightning badge on uniform -->
+        <path d="M42 82 L35 94 H41 L39 104 L47 91 H41 Z" fill="#FFC107"/>
+        <!-- Wrench -->
+        <g transform="translate(6,74) rotate(-25)">
+          <rect x="0" y="8" width="24" height="6" rx="3" fill="#E2E8F0"/>
+          <circle cx="2" cy="11" r="6" fill="#CBD5E1"/>
+        </g>
+      </g>
+      <!-- Right Plumber / Builder -->
+      <g transform="translate(308,66)">
+        <rect x="14" y="64" width="54" height="66" rx="16" fill="#0284C7"/>
+        <path d="M24 64 L41 88 L58 64" fill="#FFFFFF" opacity="0.9"/>
+        <circle cx="41" cy="39" r="19" fill="#825236"/>
+        <path d="M21 36 C21 17 61 17 61 36 Z" fill="#0A7A42"/>
+        <rect x="17" y="34" width="48" height="5" rx="2.5" fill="#FFC107"/>
+        <!-- Pipe/Level tool -->
+        <rect x="52" y="84" width="28" height="8" rx="3" fill="#FFC107" stroke="#261C00" stroke-width="1"/>
+        <rect x="62" y="86" width="8" height="4" rx="2" fill="#E7F5ED"/>
+      </g>
+      <!-- Verified floating chips -->
+      <g transform="translate(22,22)">
+        <rect width="124" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.3"/>
+        <circle cx="15" cy="14" r="6" fill="#FFC107"/>
+        <text x="27" y="18" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Verified Artisans</text>
+      </g>
+      <g transform="translate(332,22)">
+        <rect width="126" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.3"/>
+        <circle cx="15" cy="14" r="6" fill="#4ADE80"/>
+        <text x="27" y="18" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Abuja, FCT Only</text>
+      </g>
+    </svg>`;
+  }
+
+  // =========================================================================
+  // PURE-JS SHA-256 FALLBACK (Works even on non-HTTPS file:// URLs)
+  // =========================================================================
+  function sha256Fallback(ascii) {
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    const mathPow = Math.pow;
+    const maxWord = mathPow(2, 32);
+    const lengthProperty = "length";
+    let i, j;
+    let result = "";
+    const words = [];
+    const asciiBitLength = ascii[lengthProperty] * 8;
+    const hash = [];
+    const k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while ((ascii[lengthProperty] % 64) - 56) ascii += "\x00";
+    for (i = 0; i < ascii[lengthProperty]; i++) {
+      j = ascii.charCodeAt(i);
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+    words[words[lengthProperty]] = asciiBitLength;
+    for (j = 0; j < words[lengthProperty]; ) {
+      const w = words.slice(j, (j += 16));
+      const oldHash = hash.slice(0);
+      for (i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 =
+          hash[7] +
+          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ (~e & hash[6])) +
+          k[i] +
+          (w[i] = i < 16 ? w[i] : (
+            w[i - 16] +
+            (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+            w[i - 7] +
+            (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+        const temp2 =
+          (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? "0" : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  async function hashPassword(password, salt) {
+    const raw = `${salt}:${password}`;
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      try {
+        const enc = new TextEncoder().encode(raw);
+        const buf = await window.crypto.subtle.digest("SHA-256", enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch (_) {}
+    }
+    // UTF-8 safe fallback for sha256Fallback
+    return sha256Fallback(unescape(encodeURIComponent(raw)));
+  }
+
+  function randomSalt() {
+    const arr = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(arr);
+    } else {
+      for (let i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
+    }
+    return Array.from(arr).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function uid(prefix = "id") {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  // =========================================================================
+  // HELPERS
+  // =========================================================================
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatNaira(amount) {
+    const n = Math.max(0, Math.round(Number(amount) || 0));
+    return "₦" + n.toLocaleString("en-US");
+  }
+
+  function initials(name) {
+    const parts = String(name || "W").trim().split(/\s+/);
+    return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "WN";
+  }
+
+  function computePricing(basePriceNgn, isPro) {
+    const base = Math.max(0, Math.round(Number(basePriceNgn) || 0));
+    const pct = isPro ? PRICING.PRO_COMMISSION_PERCENT : PRICING.FREE_COMMISSION_PERCENT;
+    const serviceFeeNgn = Math.floor((base * pct) / 100);
+    const bookingFeeNgn = PRICING.BOOKING_FEE_NGN;
+    const totalPriceNgn = base + serviceFeeNgn + bookingFeeNgn;
+    // Commission & booking fee are paid on top by customer; workman gets full base price
+    const workmanPayoutNgn = base;
+    return { basePriceNgn: base, commissionPercent: pct, serviceFeeNgn, bookingFeeNgn, totalPriceNgn, workmanPayoutNgn };
+  }
+
+  function normalizeArea(raw) {
+    const head = String(raw || "").split(",")[0].trim();
+    if (/^wuse\s+ii$/i.test(head)) return "Wuse 2";
+    if (/^wuse\s+i$/i.test(head)) return "Wuse";
+    return head;
+  }
+
+  function matchesAbujaArea(workmanArea, selectedArea) {
+    if (!selectedArea || selectedArea === ALL_AREAS) return true;
+    const norm = normalizeArea(workmanArea);
+    if (norm.toLowerCase() === selectedArea.toLowerCase()) return true;
+    if (selectedArea.toLowerCase() === "wuse") return false; // keep Wuse & Wuse 2 distinct
+    return norm.toLowerCase().startsWith(selectedArea.toLowerCase() + " ");
+  }
+
+  function resolveAreaDropdown(rawArea) {
+    const norm = normalizeArea(rawArea);
+    const exact = ABUJA_AREAS.find(a => a.toLowerCase() === norm.toLowerCase());
+    if (exact) return { choice: exact, custom: "" };
+    if (!norm) return { choice: ABUJA_AREAS[0], custom: "" };
+    return { choice: OTHER_ABUJA_AREA, custom: norm };
+  }
+
+  function isProActive(w) {
+    if (!w || w.planTier !== "pro") return false;
+    return !w.proExpiresAtMillis || w.proExpiresAtMillis > Date.now();
+  }
+
+  function isBoostActive(w) {
+    if (!w) return false;
+    return isProActive(w) || (Boolean(w.boosted) && (!w.boostExpiresAtMillis || w.boostExpiresAtMillis > Date.now()));
+  }
+
+  function openPaystackLink() {
+    try {
+      window.open(PAYSTACK_PAYMENT_URL, "_blank", "noopener,noreferrer");
+    } catch (_) {}
+  }
+
+  function nowLabel() {
+    try {
+      return new Date().toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
+    } catch (_) {
+      return "Today";
+    }
+  }
+
+  function resolvedBookingPayout(b) {
+    if (b.basePriceNgn > 0) return b.basePriceNgn;
+    return Math.max(0, (b.totalPriceNgn || 0) - (b.serviceFeeNgn || 0) - (b.bookingFeeNgn || 0));
+  }
+
+  // =========================================================================
+  // PERSISTED STATE (ZERO DEMO DATA)
+  // =========================================================================
+  function defaultDb() {
+    return {
+      users: [],
+      currentUserId: null,
+      workmen: [],
+      bookings: [],
+      messages: [],
+      reviews: [],
+      walletTxns: [],
+      payments: [],
+      paystack: {
+        mode: "test", // "test" | "live"
+        hasCustomKey: false,
+        keyHash: "" // We never render any key in UI; only store mode flag & hash
+      }
+    };
+  }
+
+  function loadDb() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultDb();
+      const parsed = JSON.parse(raw);
+      return { ...defaultDb(), ...parsed, paystack: { ...defaultDb().paystack, ...(parsed.paystack || {}) } };
+    } catch (_) {
+      return defaultDb();
+    }
+  }
+
+  function saveDb() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    } catch (e) {
+      toast("Storage is nearly full. Try uploading smaller photos.", "error");
+    }
+  }
+
+  function loadAdminAuth() {
+    try {
+      const raw = localStorage.getItem(ADMIN_AUTH_KEY);
+      if (!raw) return { email: ADMIN_EMAIL, salt: "", hash: "" };
+      return JSON.parse(raw);
+    } catch (_) {
+      return { email: ADMIN_EMAIL, salt: "", hash: "" };
+    }
+  }
+
+  function saveAdminAuth(obj) {
+    localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify(obj));
+    adminAuth = obj;
+  }
+
+  let db = loadDb();
+  let adminAuth = loadAdminAuth();
+
+  // Ephemeral UI State
+  let ui = {
+    route: "home", // auth | onboarding | home | explore | profile | booking | checkout | bookings | chat | artisan | admin_login | admin | refund_policy | terms
+    authTab: "signin", // signin | signup
+    showAuthPw: false,
+    onboardingRole: "customer",
+    onboardingSelectedSkills: ["Plumber"],
+    onboardingAreaChoice: ABUJA_AREAS[0],
+    onboardingCustomArea: "",
+    onboardingPhoto: "",
+    onboardingIdDoc: "",
+    selectedAreaFilter: ALL_AREAS,
+    selectedCategoryFilter: "All",
+    searchQuery: "",
+    advFilters: { maxPrice: 0, minRating: 0, availableOnly: false },
+    activeWorkmanId: null,
+    activeBookingId: null,
+    activeChatBookingId: null,
+    bookingDraft: {
+      date: DATE_SLOTS[0],
+      time: TIME_SLOTS[0],
+      customerName: "",
+      customerPhone: "",
+      areaChoice: ABUJA_AREAS[0],
+      customArea: "",
+      streetAddress: "",
+      description: "",
+      photoDataUrl: ""
+    },
+    checkoutMethod: "paystack_card",
+    adminLoggedIn: false,
+    adminTab: "revenue", // revenue | users | workmen | bookings | payments | disputes | settings
+    adminShowPw: false
+  };
+
+  // Detect /admin route on initial load
+  function isAdminUrl() {
+    const p = (window.location.pathname || "").toLowerCase();
+    const h = (window.location.hash || "").toLowerCase();
+    return p === "/admin" || p.endsWith("/admin") || p.startsWith("/admin/") || h === "#/admin" || h === "#admin";
+  }
+
+  function currentUser() {
+    return db.users.find(u => u.id === db.currentUserId) || null;
+  }
+
+  function myWorkman() {
+    const u = currentUser();
+    if (!u) return null;
+    return db.workmen.find(w => w.ownerId === u.id) || null;
+  }
+
+  function paystackModeBadge() {
+    return db.paystack.mode === "live" ? "Live Mode Active" : "Test Mode Active";
+  }
+
+  function setRoute(route, opts = {}) {
+    if (route === "admin" && !ui.adminLoggedIn) {
+      route = "admin_login";
+    }
+    ui.route = route;
+    if (route === "admin_login" || route === "admin") {
+      try { window.location.hash = "#/admin"; } catch (_) {}
+    } else if (window.location.hash === "#/admin") {
+      try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
+    }
+    if (opts.scrollTop !== false) window.scrollTo(0, 0);
+    render();
+  }
+
+  function toast(msg, kind = "") {
+    const host = document.getElementById("toast-host");
+    if (!host) return;
+    const el = document.createElement("div");
+    el.className = `toast ${kind}`;
+    el.textContent = msg;
+    host.appendChild(el);
+    setTimeout(() => { el.remove(); }, 3200);
+  }
+
+  // Modal Helper
+  function openModal(html, onBind) {
+    const root = document.getElementById("modal-root");
+    root.innerHTML = `<div class="modal-backdrop" id="modal-backdrop"><div class="modal-sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+    const bd = document.getElementById("modal-backdrop");
+    bd.addEventListener("click", (e) => {
+      if (e.target === bd) closeModal();
+    });
+    if (typeof onBind === "function") onBind(root);
+  }
+
+  function closeModal() {
+    const root = document.getElementById("modal-root");
+    if (root) root.innerHTML = "";
+  }
+
+  // Read image file as compressed Data URL (safe for localStorage)
+  function readImageFile(file, maxDim = 640) {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve("");
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Could not read file"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => resolve(String(reader.result || ""));
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          try {
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          } catch (_) {
+            resolve(String(reader.result || ""));
+          }
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // =========================================================================
+  // INITIAL ROUTE RESOLUTION
+  // =========================================================================
+  if (isAdminUrl()) {
+    ui.route = ui.adminLoggedIn ? "admin" : "admin_login";
+  } else if (!currentUser()) {
+    ui.route = "auth";
+  } else {
+    ui.route = "home";
+  }
+
+  window.addEventListener("hashchange", () => {
+    if (isAdminUrl()) {
+      setRoute(ui.adminLoggedIn ? "admin" : "admin_login");
+    }
+  });
+
+  // =========================================================================
+  // RENDER HELPERS
+  // =========================================================================
+  function renderStatusBadge(status) {
+    const s = String(status || "pending").toLowerCase();
+    const map = {
+      pending: ["badge-amber", "Pending"],
+      accepted: ["badge-blue", "Accepted"],
+      in_progress: ["badge-emerald", "In Progress"],
+      completed: ["badge-solid-green", "Completed"],
+      cancelled: ["badge-gray", "Cancelled"],
+      disputed: ["badge-red", "Disputed"],
+      approved: ["badge-solid-green", "Approved"],
+      rejected: ["badge-red", "Rejected"]
+    };
+    const [cls, label] = map[s] || ["badge-gray", status];
+    return `<span class="badge ${cls}">${esc(label)}</span>`;
+  }
+
+  function renderPayBadge(status) {
+    const s = String(status || "unpaid").toLowerCase();
+    const map = {
+      paid: ["badge-solid-green", "Paid"],
+      unpaid: ["badge-amber", "Pending"],
+      failed: ["badge-red", "Failed"],
+      refunded: ["badge-blue", "Refunded"]
+    };
+    const [cls, label] = map[s] || ["badge-gray", status];
+    return `<span class="badge ${cls}">${esc(label)}</span>`;
+  }
+
+  function renderBottomNav() {
+    const items = [
+      { id: "home", label: "Home", icon: ICONS.home },
+      { id: "explore", label: "Explore", icon: ICONS.search },
+      { id: "bookings", label: "Bookings", icon: ICONS.calendar },
+      { id: "artisan", label: "Artisan", icon: ICONS.briefcase }
+    ];
+    // Admin tab is STRICTLY hidden unless admin is logged in via /admin
+    if (ui.adminLoggedIn) {
+      items.push({ id: "admin", label: "Admin", icon: ICONS.shield });
+    }
+    return `
+      <nav class="bottom-nav" aria-label="Main navigation">
+        ${items.map(it => `
+          <button class="nav-item ${ui.route === it.id ? "active" : ""}" data-nav="${it.id}" aria-label="${it.label}">
+            <span class="nav-pill">${it.icon}</span>
+            <span>${it.label}</span>
+          </button>
+        `).join("")}
+      </nav>
+    `;
+  }
+
+  function renderAbujaDropdown(id, choice, customVal, customId, label = "Abuja Area") {
+    return `
+      <div class="field">
+        <label for="${id}">${esc(label)}</label>
+        <select id="${id}" class="select">
+          ${BOOKING_AREA_OPTIONS.map(a => `<option value="${esc(a)}" ${choice === a ? "selected" : ""}>${esc(a)}</option>`).join("")}
+        </select>
+      </div>
+      ${choice === OTHER_ABUJA_AREA ? `
+        <div class="field">
+          <label for="${customId}">Type Your Abuja Area</label>
+          <input id="${customId}" class="input" type="text" placeholder="e.g., Galadimawa, Dakibiyu, Guzape" value="${esc(customVal)}" />
+        </div>
+      ` : ""}
+    `;
+  }
+
+  function getFilteredWorkmen() {
+    const q = ui.searchQuery.trim().toLowerCase();
+    return db.workmen
+      .filter(w => w.approvalStatus === "approved")
+      .filter(w => matchesAbujaArea(w.area, ui.selectedAreaFilter))
+      .filter(w => ui.selectedCategoryFilter === "All" || w.skill === ui.selectedCategoryFilter || (w.skills || []).includes(ui.selectedCategoryFilter))
+      .filter(w => {
+        if (!q || q === "/admin") return true;
+        return [w.displayName, w.skill, (w.skills || []).join(" "), w.area, w.about]
+          .some(s => String(s || "").toLowerCase().includes(q));
+      })
+      .filter(w => !ui.advFilters.maxPrice || w.startingPriceNgn <= ui.advFilters.maxPrice)
+      .filter(w => !ui.advFilters.minRating || (w.rating || 5) >= ui.advFilters.minRating)
+      .filter(w => !ui.advFilters.availableOnly || w.available)
+      .sort((a, b) => {
+        const score = w => (isProActive(w) ? 4 : 0) + (isBoostActive(w) ? 2 : 0) + (w.verified ? 1 : 0);
+        if (score(b) !== score(a)) return score(b) - score(a);
+        return (b.rating || 0) - (a.rating || 0);
+      });
+  }
+
+  function renderWorkmanCard(w) {
+    const pro = isProActive(w);
+    const boost = isBoostActive(w) && !pro;
+    return `
+      <div class="card stack-sm" data-open-profile="${esc(w.id)}">
+        <div class="row" style="align-items:flex-start;cursor:pointer;">
+          <div class="avatar">${w.photoUri ? `<img src="${esc(w.photoUri)}" alt="${esc(w.displayName)}" />` : esc(initials(w.displayName))}</div>
+          <div class="flex-1 stack-sm" style="gap:4px;">
+            <div class="row-between" style="align-items:flex-start;gap:6px;">
+              <div class="flex-1">
+                <div class="h-sm" style="font-size:15.5px;">${esc(w.displayName)}</div>
+                <div class="tiny muted fw-semibold">${esc(w.skill)} • ${esc(w.area)}, Abuja</div>
+              </div>
+              <div class="text-right">
+                <div class="label-strong text-emerald">${formatNaira(w.startingPriceNgn)}</div>
+                <div class="xs muted">Starting price</div>
+              </div>
+            </div>
+            <div class="row-wrap" style="gap:5px;margin-top:2px;">
+              ${w.verified || pro ? `<span class="badge badge-blue">${ICONS.verified} Verified</span>` : ""}
+              ${pro ? `<span class="badge badge-amber">${ICONS.bolt} Pro</span>` : ""}
+              ${boost ? `<span class="badge badge-amber">Boosted</span>` : ""}
+              <span class="badge ${w.available ? "badge-emerald" : "badge-gray"}">${w.available ? "Available" : "Busy"}</span>
+              <span class="badge badge-gray" style="color:#101C16;">${ICONS.star} ${(Number(w.rating) || 5).toFixed(1)} (${w.jobsDone || 0} jobs)</span>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="gap:8px;margin-top:4px;">
+          <button class="btn btn-outline btn-sm flex-1" data-view-profile="${esc(w.id)}">View Profile</button>
+          <button class="btn btn-primary btn-sm flex-1" data-book-artisan="${esc(w.id)}">Book Artisan ${ICONS.ext}</button>
+        </div>
+        <div class="btn-note" style="margin-top:0;">${PAYSTACK_BOOKING_NOTE}</div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // SCREENS
+  // =========================================================================
+
+  function renderAuthScreen() {
+    const isSignup = ui.authTab === "signup";
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar" style="border-bottom:1px solid var(--outline);">
+          <button class="logo-trigger" data-logo-longpress="true" aria-label="Workman NG">
+            <span class="logo-badge">${logoMarkSvg()}</span>
+            <span>
+              <span class="logo-text">Workman NG</span>
+              <span class="logo-sub">Abuja, FCT</span>
+            </span>
+          </button>
+          <button class="btn btn-outline btn-sm" data-goto="explore">Browse</button>
+        </div>
+
+        <div class="page-pad stack-lg">
+          <div class="auth-hero-card">
+            ${authFieldWorkersSvg()}
+            <div class="auth-hero-caption">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:19px;line-height:1.2;">Hire Trusted Artisans in Abuja</div>
+              <div style="font-size:12.5px;color:#E7F5ED;margin-top:3px;">Engineers, plumbers, electricians, AC techs &amp; more across all 25 FCT areas.</div>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="trust-item"><span class="trust-dot">${ICONS.check}</span><span>Paystack protected payments (Card, Bank Transfer, USSD)</span></div>
+            <div class="trust-item"><span class="trust-dot">${ICONS.check}</span><span>Full Workman Price released after job completion</span></div>
+            <div class="trust-item"><span class="trust-dot">${ICONS.check}</span><span>Serving Abuja, FCT — Wuse, Maitama, Gwarinpa, Kubwa &amp; more</span></div>
+          </div>
+
+          <div class="card stack-md">
+            <div class="seg-tabs">
+              <button class="seg-tab ${!isSignup ? "active" : ""}" data-auth-tab="signin">Sign In</button>
+              <button class="seg-tab ${isSignup ? "active" : ""}" data-auth-tab="signup">Create Account</button>
+            </div>
+
+            <form id="auth-form" class="stack-md">
+              ${isSignup ? `
+                <div class="field">
+                  <label for="auth-name">Full Name</label>
+                  <input id="auth-name" class="input" type="text" placeholder="Enter your full name" required />
+                </div>
+                <div class="field">
+                  <label for="auth-phone">Phone Number</label>
+                  <input id="auth-phone" class="input" type="tel" placeholder="e.g., 0803 000 0000" />
+                </div>
+              ` : ""}
+              <div class="field">
+                <label for="auth-email">Email Address</label>
+                <div class="input-wrap">
+                  <span class="input-leading">${ICONS.mail}</span>
+                  <input id="auth-email" class="input has-leading" type="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="auth-pw">Password</label>
+                <div class="input-wrap">
+                  <span class="input-leading">${ICONS.lock}</span>
+                  <input id="auth-pw" class="input has-leading has-trailing" type="${ui.showAuthPw ? "text" : "password"}" placeholder="Minimum 6 characters" required minlength="6" />
+                  <button type="button" class="input-trailing" id="toggle-auth-pw" aria-label="Toggle password visibility">${ui.showAuthPw ? ICONS.eyeOff : ICONS.eye}</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">${isSignup ? "Create Account & Continue" : "Sign In"}</button>
+            </form>
+            <div class="xs muted text-center">Stored privately in your browser for this standalone web app.</div>
+          </div>
+
+          <div class="policy-link-row">
+            <button class="link-btn" data-goto="refund_policy">Refund Policy</button>
+            <button class="link-btn" data-goto="terms">Terms of Service</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderOnboardingScreen() {
+    const isWorkman = ui.onboardingRole === "workman";
+    const u = currentUser();
+    const existing = myWorkman();
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-goto="home" aria-label="Back">${ICONS.back}</button>
+            <span class="topbar-title">Choose Your Role</span>
+          </div>
+          <span class="badge badge-emerald">${ICONS.pin} ${SERVED_CITY}</span>
+        </div>
+
+        <div class="page-pad stack-lg">
+          <div class="stack-sm">
+            <h1 class="h-md">How will you use Workman NG?</h1>
+            <p class="muted">You can switch between hiring artisans and offering your trade anytime.</p>
+          </div>
+
+          <div class="stack-sm">
+            <button type="button" class="role-card ${!isWorkman ? "selected" : ""}" data-select-role="customer">
+              <div class="role-icon">${ICONS.search}</div>
+              <div class="flex-1 stack-sm" style="gap:3px;">
+                <div class="h-sm" style="color:var(--dark-ink);">I need a Workman</div>
+                <div class="tiny muted">Find and book trusted workmen across Abuja, FCT with Paystack protection.</div>
+              </div>
+            </button>
+            <button type="button" class="role-card ${isWorkman ? "selected" : ""}" data-select-role="workman">
+              <div class="role-icon">${ICONS.briefcase}</div>
+              <div class="flex-1 stack-sm" style="gap:3px;">
+                <div class="h-sm" style="color:var(--dark-ink);">I am a Workman</div>
+                <div class="tiny muted">Offer your skills and earn money. Keep 100% of your Workman Price on every completed job.</div>
+              </div>
+            </button>
+          </div>
+
+          <form id="onboarding-form" class="card stack-md">
+            <div class="row-between">
+              <div class="h-sm">${isWorkman ? "Artisan Profile Details" : "Customer Location"}</div>
+              <span class="badge badge-gray">Abuja, FCT Only</span>
+            </div>
+
+            ${renderAbujaDropdown("ob-area", ui.onboardingAreaChoice, ui.onboardingCustomArea, "ob-custom-area", "Service Area in Abuja")}
+
+            ${isWorkman ? `
+              <div class="field">
+                <label for="ob-name">Display / Business Name</label>
+                <input id="ob-name" class="input" type="text" placeholder="Your name or workshop name" value="${esc(existing?.displayName || u?.fullName || "")}" required />
+              </div>
+              <div class="field">
+                <label for="ob-phone">Phone / WhatsApp Number</label>
+                <input id="ob-phone" class="input" type="tel" placeholder="e.g., 0803 000 0000" value="${esc(existing?.phone || u?.phone || "")}" required />
+              </div>
+              <div class="field">
+                <label>Select Your Skills (tap one or more)</label>
+                <div class="row-wrap" style="gap:6px;">
+                  ${CATEGORIES.map(c => `
+                    <button type="button" class="chip chip-light ${ui.onboardingSelectedSkills.includes(c) ? "active" : ""}" data-toggle-skill="${esc(c)}" style="min-height:40px;">${esc(c)}</button>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="ob-exp">Years Experience</label>
+                  <input id="ob-exp" class="input" type="number" min="1" max="50" value="${esc(existing?.experienceYears || 3)}" required />
+                </div>
+                <div class="field">
+                  <label for="ob-price">Starting Price (₦)</label>
+                  <input id="ob-price" class="input" type="number" min="1000" step="500" placeholder="e.g., 8000" value="${esc(existing?.startingPriceNgn || 8000)}" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="ob-about">About Your Work</label>
+                <textarea id="ob-about" class="textarea" placeholder="Describe your experience, tools, and areas covered in Abuja...">${esc(existing?.about || "")}</textarea>
+              </div>
+              <div class="field">
+                <label>Profile Photo (optional)</label>
+                <label class="file-label" for="ob-photo">${ICONS.upload} ${ui.onboardingPhoto ? "Photo Selected — Tap to Change" : "Upload Profile Photo"}</label>
+                <input id="ob-photo" type="file" accept="image/*" hidden />
+                ${ui.onboardingPhoto ? `<img src="${esc(ui.onboardingPhoto)}" alt="Preview" style="width:72px;height:72px;border-radius:12px;object-fit:cover;margin-top:6px;border:1px solid var(--outline);" />` : ""}
+              </div>
+              <div class="field">
+                <label>ID Document Photo for Verification (optional)</label>
+                <label class="file-label" for="ob-id">${ICONS.upload} ${ui.onboardingIdDoc ? "ID Selected — Tap to Change" : "Upload Valid ID"}</label>
+                <input id="ob-id" type="file" accept="image/*" hidden />
+              </div>
+            ` : ""}
+
+            <button type="submit" class="btn btn-primary btn-block">Continue</button>
+          </form>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHomeScreen() {
+    const u = currentUser();
+    const list = getFilteredWorkmen();
+    return `
+      <div class="app-content">
+        <div class="topbar topbar-emerald">
+          <button class="logo-trigger" data-logo-longpress="true" aria-label="Workman NG">
+            <span class="logo-badge">${logoMarkSvg()}</span>
+            <span>
+              <span class="logo-text">Workman NG</span>
+              <span class="logo-sub">${SERVED_CITY}</span>
+            </span>
+          </button>
+          <div class="topbar-actions">
+            <button class="icon-btn" data-goto="onboarding" aria-label="Switch role" title="Switch role">${ICONS.swap}</button>
+            <button class="icon-btn" id="btn-signout" aria-label="Sign out" title="Sign out">${ICONS.logout}</button>
+          </div>
+        </div>
+
+        <div class="page-pad stack-lg">
+          <div class="hero-banner stack-md">
+            <div class="hero-deco">${logoMarkSvg()}</div>
+            <div class="stack-sm" style="gap:4px;position:relative;z-index:1;">
+              <div class="badge" style="background:rgba(255,255,255,0.18);color:#fff;width:fit-content;">${ICONS.pin} Serving Abuja, FCT Only</div>
+              <h1 class="h-display" style="color:#fff;font-size:23px;">Find Trusted Artisans Near You</h1>
+              <p style="font-size:13px;color:#E7F5ED;">${u ? `Welcome, ${esc(u.fullName.split(" ")[0])}!` : "Book verified workmen across all 25 Abuja areas."}</p>
+            </div>
+            <form id="home-search-form" class="input-wrap" style="position:relative;z-index:1;">
+              <span class="input-leading">${ICONS.search}</span>
+              <input id="home-search-input" class="input has-leading" type="text" placeholder="Search Plumber, Electrician, AC Repair..." value="${esc(ui.searchQuery)}" style="border-color:transparent;" />
+            </form>
+          </div>
+
+          <div class="stack-sm">
+            <div class="row-between">
+              <div class="h-sm">Abuja Areas</div>
+              <span class="xs muted fw-semibold">25 areas served</span>
+            </div>
+            <div class="h-scroll">
+              <button class="chip ${ui.selectedAreaFilter === ALL_AREAS ? "active" : ""}" data-area-chip="${ALL_AREAS}">${ALL_AREAS}</button>
+              ${ABUJA_AREAS.map(a => `
+                <button class="chip ${ui.selectedAreaFilter === a ? "active" : ""}" data-area-chip="${esc(a)}">${esc(a)}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="row-between">
+              <div class="h-sm">Popular Categories</div>
+              <button class="link-btn" style="min-height:36px;" data-goto="explore">See all</button>
+            </div>
+            <div class="category-grid">
+              ${CATEGORIES.map(c => `
+                <button class="cat-tile" data-pick-cat="${esc(c)}">
+                  <span class="cat-icon">${categoryIcon(c)}</span>
+                  <span class="cat-label">${esc(c)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="row-between">
+              <div class="h-sm">Top Rated Near You</div>
+              <button class="link-btn" style="min-height:36px;" data-goto="explore">Explore</button>
+            </div>
+            ${list.length ? `
+              <div class="stack-md">${list.slice(0, 6).map(renderWorkmanCard).join("")}</div>
+            ` : `
+              <div class="empty-state">
+                <div class="empty-icon">${ICONS.briefcase}</div>
+                <div class="h-sm">No workmen listed yet</div>
+                <p class="tiny muted" style="max-width:300px;">This marketplace starts completely clean with zero demo data. Register your skill as an Abuja artisan and approve it in Admin to appear here.</p>
+                <button class="btn btn-primary btn-sm" data-goto="onboarding">Become a Workman</button>
+              </div>
+            `}
+          </div>
+
+          <div class="policy-link-row">
+            <button class="link-btn" data-goto="refund_policy">Refund Policy</button>
+            <button class="link-btn" data-goto="terms">Terms of Service</button>
+          </div>
+        </div>
+      </div>
+      ${renderBottomNav()}
+    `;
+  }
+
+  function renderExploreScreen() {
+    const list = getFilteredWorkmen();
+    const hasAdv = ui.advFilters.maxPrice > 0 || ui.advFilters.minRating > 0 || ui.advFilters.availableOnly;
+    return `
+      <div class="app-content">
+        <div class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-title">Explore Artisans</span>
+          </div>
+          <button class="btn ${hasAdv ? "btn-primary" : "btn-outline"} btn-sm" id="btn-open-filters">${ICONS.filter} Filters</button>
+        </div>
+
+        <div class="page-pad stack-md">
+          <form id="explore-search-form" class="input-wrap">
+            <span class="input-leading">${ICONS.search}</span>
+            <input id="explore-search-input" class="input has-leading" type="text" placeholder="Search skill, name, or Abuja area..." value="${esc(ui.searchQuery)}" />
+          </form>
+
+          <div class="h-scroll">
+            <button class="chip chip-light ${ui.selectedCategoryFilter === "All" ? "active" : ""}" data-cat-chip="All">All Skills</button>
+            ${CATEGORIES.map(c => `
+              <button class="chip chip-light ${ui.selectedCategoryFilter === c ? "active" : ""}" data-cat-chip="${esc(c)}">${esc(c)}</button>
+            `).join("")}
+          </div>
+
+          <div class="h-scroll">
+            <button class="chip ${ui.selectedAreaFilter === ALL_AREAS ? "active" : ""}" data-area-chip="${ALL_AREAS}">${ALL_AREAS}</button>
+            ${ABUJA_AREAS.map(a => `
+              <button class="chip ${ui.selectedAreaFilter === a ? "active" : ""}" data-area-chip="${esc(a)}">${esc(a)}</button>
+            `).join("")}
+          </div>
+
+          <div class="row-between">
+            <span class="tiny muted fw-semibold">${list.length} verified artisan${list.length === 1 ? "" : "s"} in ${esc(ui.selectedAreaFilter === ALL_AREAS ? "Abuja, FCT" : ui.selectedAreaFilter)}</span>
+            ${(hasAdv || ui.selectedAreaFilter !== ALL_AREAS || ui.selectedCategoryFilter !== "All" || ui.searchQuery) ? `<button class="link-btn" style="min-height:36px;" id="btn-reset-filters">Reset</button>` : ""}
+          </div>
+
+          ${list.length ? `
+            <div class="stack-md">${list.map(renderWorkmanCard).join("")}</div>
+          ` : `
+            <div class="empty-state">
+              <div class="empty-icon">${ICONS.search}</div>
+              <div class="h-sm">No matching artisans</div>
+              <p class="tiny muted">Try clearing filters, picking another Abuja area, or register as a workman to get listed.</p>
+              <button class="btn btn-primary btn-sm" data-goto="onboarding">Register as Workman</button>
+            </div>
+          `}
+        </div>
+      </div>
+      ${renderBottomNav()}
+    `;
+  }
+
+  function renderProfileScreen() {
+    const w = db.workmen.find(x => x.id === ui.activeWorkmanId);
+    if (!w) return `<div class="app-content"><div class="page-pad"><div class="empty-state"><div class="h-sm">Workman not found</div><button class="btn btn-primary btn-sm" data-goto="explore">Back to Explore</button></div></div></div>${renderBottomNav()}`;
+    const pro = isProActive(w);
+    const reviews = db.reviews.filter(r => r.workmanId === w.id);
+    const waNum = String(w.phone || "").replace(/\D/g, "").replace(/^0/, "234");
+    const waUrl = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${w.displayName}, I found you on Workman NG Abuja.`)}` : "";
+
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-goto="explore" aria-label="Back">${ICONS.back}</button>
+            <span class="topbar-title">${esc(w.displayName)}</span>
+          </div>
+          ${pro ? `<span class="badge badge-amber">${ICONS.bolt} Pro</span>` : ""}
+        </div>
+
+        <div class="page-pad stack-lg">
+          <div class="card stack-md">
+            <div class="row" style="align-items:center;">
+              <div class="avatar avatar-lg">${w.photoUri ? `<img src="${esc(w.photoUri)}" alt="${esc(w.displayName)}" />` : esc(initials(w.displayName))}</div>
+              <div class="flex-1 stack-sm" style="gap:4px;">
+                <h1 class="h-md">${esc(w.displayName)}</h1>
+                <div class="muted fw-semibold">${esc(w.skill)} • ${esc(w.area)}, Abuja</div>
+                <div class="row-wrap" style="gap:5px;">
+                  ${w.verified || pro ? `<span class="badge badge-blue">${ICONS.verified} Verified</span>` : ""}
+                  <span class="badge ${w.available ? "badge-emerald" : "badge-gray"}">${w.available ? "Available" : "Busy"}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="stat-card">
+                <span class="stat-value">${(Number(w.rating) || 5).toFixed(1)} ★</span>
+                <span class="stat-label">${reviews.length} Review${reviews.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">${w.jobsDone || 0}</span>
+                <span class="stat-label">Jobs Done</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">${w.experienceYears || 1} yr${w.experienceYears === 1 ? "" : "s"}</span>
+                <span class="stat-label">Experience</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value text-emerald">${formatNaira(w.startingPriceNgn)}</span>
+                <span class="stat-label">Starting Price</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack-sm">
+            <div class="h-sm">About</div>
+            <p class="muted">${esc(w.about || `Experienced ${w.skill.toLowerCase()} serving ${w.area} and surrounding Abuja, FCT areas.`)}</p>
+            <div class="row-wrap" style="margin-top:4px;">
+              ${(w.skills && w.skills.length ? w.skills : [w.skill]).map(s => `<span class="badge badge-emerald">${esc(s)}</span>`).join("")}
+            </div>
+          </div>
+
+          ${(w.priceList && w.priceList.length) ? `
+            <div class="card stack-sm">
+              <div class="h-sm">Price List</div>
+              ${w.priceList.map(item => `<div class="pb-row"><span>${esc(item)}</span></div>`).join("")}
+            </div>
+          ` : ""}
+
+          ${(w.pastWorkImages && w.pastWorkImages.length) ? `
+            <div class="card stack-sm">
+              <div class="h-sm">Past Work Photos</div>
+              <div class="gallery-grid">
+                ${w.pastWorkImages.map(src => `<img class="gallery-img" src="${esc(src)}" alt="Past work" />`).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="card stack-sm">
+            <div class="h-sm">Customer Reviews (${reviews.length})</div>
+            ${reviews.length ? reviews.map(r => `
+              <div class="card-soft stack-sm" style="gap:4px;">
+                <div class="row-between">
+                  <span class="label-strong">${esc(r.customerName)}</span>
+                  <span class="badge badge-amber">${"★".repeat(Math.min(5, Math.max(1, r.rating || 5)))}</span>
+                </div>
+                <p class="tiny muted">${esc(r.comment || "Great service.")}</p>
+              </div>
+            `).join("") : `<p class="tiny muted">No reviews yet. Be the first to rate this artisan after completing a job.</p>`}
+          </div>
+
+          <div class="stack-sm">
+            <button class="btn btn-primary btn-block" data-book-artisan="${esc(w.id)}">Book Now ${ICONS.ext}</button>
+            <div class="btn-note">${PAYSTACK_BOOKING_NOTE}</div>
+            <div class="grid-2" style="margin-top:6px;">
+              <button class="btn btn-emerald-outline" id="btn-profile-chat">${ICONS.chat} Chat</button>
+              ${waUrl ? `<a class="btn btn-outline" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.phone} WhatsApp</a>` : `<button class="btn btn-outline" disabled>${ICONS.phone} WhatsApp</button>`}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBookingScreen() {
+    const w = db.workmen.find(x => x.id === ui.activeWorkmanId);
+    if (!w) return `<div class="app-content"><div class="page-pad"><div class="empty-state"><div class="h-sm">Select an artisan first</div><button class="btn btn-primary btn-sm" data-goto="explore">Explore Artisans</button></div></div></div>${renderBottomNav()}`;
+    const pro = isProActive(w);
+    const pb = computePricing(w.startingPriceNgn, pro);
+    const d = ui.bookingDraft;
+
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-view-profile="${esc(w.id)}" aria-label="Back">${ICONS.back}</button>
+            <span class="topbar-title">Book ${esc(w.displayName)}</span>
+          </div>
+        </div>
+
+        <form id="booking-form" class="page-pad stack-lg">
+          <div class="card-emerald row" style="gap:12px;">
+            <div class="avatar" style="width:48px;height:48px;">${w.photoUri ? `<img src="${esc(w.photoUri)}" alt="${esc(w.displayName)}" />` : esc(initials(w.displayName))}</div>
+            <div class="flex-1">
+              <div class="label-strong">${esc(w.displayName)}</div>
+              <div class="tiny muted">${esc(w.skill)} • ${esc(w.area)}, Abuja</div>
+            </div>
+            <span class="badge ${pro ? "badge-amber" : "badge-emerald"}">${pro ? "8% Pro" : "10% Fee"}</span>
+          </div>
+
+          <div class="card stack-md">
+            <div class="h-sm">1. Choose Date &amp; Time</div>
+            <div class="field">
+              <label>Preferred Date</label>
+              <div class="h-scroll">
+                ${DATE_SLOTS.map(slot => `<button type="button" class="chip chip-light ${d.date === slot ? "active" : ""}" data-bk-date="${esc(slot)}">${esc(slot)}</button>`).join("")}
+              </div>
+            </div>
+            <div class="field">
+              <label>Preferred Time</label>
+              <div class="h-scroll">
+                ${TIME_SLOTS.map(slot => `<button type="button" class="chip chip-light ${d.time === slot ? "active" : ""}" data-bk-time="${esc(slot)}">${esc(slot)}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack-md">
+            <div class="h-sm">2. Your Contact &amp; Abuja Address</div>
+            <div class="field">
+              <label for="bk-name">Full Name</label>
+              <input id="bk-name" class="input" type="text" placeholder="Enter your full name" value="${esc(d.customerName)}" required />
+            </div>
+            <div class="field">
+              <label for="bk-phone">Phone Number</label>
+              <input id="bk-phone" class="input" type="tel" placeholder="Enter your phone number" value="${esc(d.customerPhone)}" required />
+            </div>
+            ${renderAbujaDropdown("bk-area", d.areaChoice, d.customArea, "bk-custom-area", "Abuja Area")}
+            <div class="field">
+              <label for="bk-address">Street / Estate Address</label>
+              <input id="bk-address" class="input" type="text" placeholder="House number, street or estate name" value="${esc(d.streetAddress)}" required />
+            </div>
+            <div class="field">
+              <label for="bk-desc">Describe the Problem</label>
+              <textarea id="bk-desc" class="textarea" placeholder="Tell the artisan what needs fixing or installing..." required>${esc(d.description)}</textarea>
+            </div>
+            <div class="field">
+              <label>Upload Problem Photo (optional)</label>
+              <label class="file-label" for="bk-photo">${ICONS.upload} ${d.photoDataUrl ? "Photo Added — Tap to Replace" : "Attach Photo"}</label>
+              <input id="bk-photo" type="file" accept="image/*" hidden />
+              ${d.photoDataUrl ? `<img src="${esc(d.photoDataUrl)}" alt="Problem preview" style="width:90px;height:90px;border-radius:12px;object-fit:cover;margin-top:6px;border:1px solid var(--outline);" />` : ""}
+            </div>
+          </div>
+
+          <div class="card stack-sm">
+            <div class="h-sm">3. Price Breakdown</div>
+            <div class="pb-row"><span class="muted">Workman Price</span><span class="fw-semibold">${formatNaira(pb.basePriceNgn)}</span></div>
+            <div class="pb-row"><span class="muted">Service Fee (${pb.commissionPercent}%)</span><span class="fw-semibold">${formatNaira(pb.serviceFeeNgn)}</span></div>
+            <div class="pb-row"><span class="muted">Booking Fee</span><span class="fw-semibold">${formatNaira(pb.bookingFeeNgn)}</span></div>
+            <div class="pb-divider"></div>
+            <div class="pb-row"><span class="label-strong">Total</span><span class="h-sm text-emerald">${formatNaira(pb.totalPriceNgn)}</span></div>
+            <div class="xs muted">Full Workman Price (${formatNaira(pb.workmanPayoutNgn)}) goes to the artisan when you mark the job Completed.</div>
+          </div>
+
+          <div class="stack-sm">
+            <button type="submit" class="btn btn-primary btn-block">Proceed to Paystack Checkout ${ICONS.ext}</button>
+            <div class="btn-note">${PAYSTACK_BOOKING_NOTE}</div>
+          </div>
+
+          <div class="policy-link-row">
+            <button type="button" class="link-btn" data-goto="refund_policy">Refund Policy</button>
+            <button type="button" class="link-btn" data-goto="terms">Terms of Service</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  function renderCheckoutScreen() {
+    const b = db.bookings.find(x => x.id === ui.activeBookingId);
+    if (!b) return `<div class="app-content"><div class="page-pad"><div class="empty-state"><div class="h-sm">Booking not found</div><button class="btn btn-primary btn-sm" data-goto="bookings">My Bookings</button></div></div></div>${renderBottomNav()}`;
+    const methods = [
+      { id: "paystack_card", label: "Card (Visa / Mastercard / Verve)", icon: ICONS.card },
+      { id: "paystack_transfer", label: "Bank Transfer", icon: ICONS.bank },
+      { id: "paystack_ussd", label: "USSD", icon: ICONS.ussd }
+    ];
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-goto="bookings" aria-label="Back">${ICONS.back}</button>
+            <span class="topbar-title">Paystack Checkout</span>
+          </div>
+          <span class="badge badge-amber">${esc(paystackModeBadge())}</span>
+        </div>
+
+        <div class="page-pad stack-lg">
+          <div class="card-emerald row-between">
+            <div>
+              <div class="label-strong" style="color:var(--emerald-dark);">${esc(paystackModeBadge())}</div>
+              <div class="tiny muted">Protected checkout via Paystack</div>
+            </div>
+            <span class="badge badge-solid-green">Escrow</span>
+          </div>
+
+          <div class="card stack-sm">
+            <div class="h-sm">${esc(b.workmanName)} — ${esc(b.workmanSkill)}</div>
+            <div class="tiny muted">${esc(b.scheduledDate)} • ${esc(b.scheduledTime)}</div>
+            <div class="tiny muted">${esc(b.location)}</div>
+            <div class="pb-divider"></div>
+            <div class="pb-row"><span class="muted">Workman Price</span><span>${formatNaira(b.basePriceNgn)}</span></div>
+            <div class="pb-row"><span class="muted">Service Fee (${b.commissionRatePercent}%)</span><span>${formatNaira(b.serviceFeeNgn)}</span></div>
+            <div class="pb-row"><span class="muted">Booking Fee</span><span>${formatNaira(b.bookingFeeNgn)}</span></div>
+            <div class="pb-divider"></div>
+            <div class="pb-row"><span class="label-strong">Total Due</span><span class="h-sm text-emerald">${formatNaira(b.totalPriceNgn)}</span></div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="h-sm">Select Payment Method</div>
+            ${methods.map(m => `
+              <button type="button" class="pay-method ${ui.checkoutMethod === m.id ? "selected" : ""}" data-pay-method="${m.id}">
+                <span style="color:var(--emerald-primary);">${m.icon}</span>
+                <span class="label-strong flex-1">${esc(m.label)}</span>
+                ${ui.checkoutMethod === m.id ? `<span class="badge badge-solid-green">${ICONS.check}</span>` : ""}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="stack-sm">
+            <a class="btn btn-amber btn-block" href="${PAYSTACK_PAYMENT_URL}" target="_blank" rel="noopener noreferrer">Open Paystack Payment Page ${ICONS.ext}</a>
+            <div class="btn-note">${PAYSTACK_BOOKING_NOTE}</div>
+            <button type="button" class="btn btn-primary btn-block" id="btn-pay-success" style="margin-top:8px;">Complete Payment (Test Success) • ${formatNaira(b.totalPriceNgn)}</button>
+            <button type="button" class="btn btn-outline btn-block" id="btn-pay-fail">Simulate Payment Failure</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBookingsScreen() {
+    const u = currentUser();
+    const list = db.bookings
+      .filter(b => !u || b.customerId === u.id)
+      .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+    return `
+      <div class="app-content">
+        <div class="topbar">
+          <div class="topbar-left"><span class="topbar-title">My Bookings</span></div>
+          <span class="badge badge-gray">${list.length} total</span>
+        </div>
+
+        <div class="page-pad stack-md">
+          ${list.length ? list.map(b => `
+            <div class="card stack-sm">
+              <div class="row-between" style="align-items:flex-start;">
+                <div class="flex-1">
+                  <div class="h-sm">${esc(b.workmanName)}</div>
+                  <div class="tiny muted fw-semibold">${esc(b.workmanSkill)} • ${esc(b.scheduledDate)}, ${esc(b.scheduledTime)}</div>
+                </div>
+                <div class="stack-sm" style="gap:4px;align-items:flex-end;">
+                  ${renderStatusBadge(b.status)}
+                  ${renderPayBadge(b.paymentStatus)}
+                </div>
+              </div>
+              <div class="tiny muted">${ICONS.pin} ${esc(b.location)}</div>
+              <p class="tiny">${esc(b.description)}</p>
+              <div class="card-soft stack-sm" style="padding:10px;gap:3px;">
+                <div class="pb-row" style="padding:1px 0;font-size:12.5px;"><span class="muted">Workman Price</span><span>${formatNaira(b.basePriceNgn)}</span></div>
+                <div class="pb-row" style="padding:1px 0;font-size:12.5px;"><span class="muted">Service Fee (${b.commissionRatePercent}%) + Booking Fee</span><span>${formatNaira((b.serviceFeeNgn || 0) + (b.bookingFeeNgn || 0))}</span></div>
+                <div class="pb-row" style="padding:2px 0;font-size:13.5px;"><span class="fw-bold">Total</span><span class="fw-bold text-emerald">${formatNaira(b.totalPriceNgn)}</span></div>
+              </div>
+              <div class="row-wrap" style="gap:6px;margin-top:4px;">
+                ${b.paymentStatus !== "paid" && b.status === "pending" ? `<button class="btn btn-primary btn-sm flex-1" data-pay-booking="${esc(b.id)}">Pay Now</button>` : ""}
+                <button class="btn btn-emerald-outline btn-sm" data-open-chat="${esc(b.id)}">${ICONS.chat} Chat</button>
+                ${(b.status === "accepted" || b.status === "in_progress") ? `<button class="btn btn-primary btn-sm flex-1" data-complete-booking="${esc(b.id)}">Mark Completed</button>` : ""}
+                ${b.status === "pending" ? `<button class="btn btn-outline btn-sm" data-cancel-booking="${esc(b.id)}">Cancel</button>` : ""}
+                ${(b.status === "accepted" || b.status === "in_progress") ? `<button class="btn btn-outline btn-sm" style="color:var(--status-red);border-color:#FCA5A5;" data-dispute-booking="${esc(b.id)}">Report Dispute</button>` : ""}
+                ${b.status === "completed" && !b.rated ? `<button class="btn btn-amber btn-sm" data-rate-booking="${esc(b.id)}">★ Rate</button>` : ""}
+              </div>
+            </div>
+          `).join("") : `
+            <div class="empty-state">
+              <div class="empty-icon">${ICONS.calendar}</div>
+              <div class="h-sm">No bookings yet</div>
+              <p class="tiny muted">Find a verified Abuja artisan to book your first service with Paystack protection.</p>
+              <button class="btn btn-primary btn-sm" data-goto="explore">Explore Artisans</button>
+            </div>
+          `}
+
+          <div class="policy-link-row">
+            <button class="link-btn" data-goto="refund_policy">Refund Policy</button>
+            <button class="link-btn" data-goto="terms">Terms of Service</button>
+          </div>
+        </div>
+      </div>
+      ${renderBottomNav()}
+    `;
+  }
+
+  function renderChatScreen() {
+    const b = db.bookings.find(x => x.id === ui.activeChatBookingId);
+    const u = currentUser();
+    if (!b) return `<div class="app-content"><div class="page-pad"><div class="empty-state"><div class="h-sm">Conversation unavailable</div><button class="btn btn-primary btn-sm" data-goto="bookings">Back</button></div></div></div>`;
+    const msgs = db.messages.filter(m => m.bookingId === b.id);
+    return `
+      <div class="app-content no-nav" style="padding-bottom:0;">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-goto="bookings" aria-label="Back">${ICONS.back}</button>
+            <div>
+              <div class="topbar-title" style="font-size:16px;">${esc(b.workmanName)}</div>
+              <div class="xs muted">${esc(b.scheduledDate)} • ${esc(b.status)}</div>
+            </div>
+          </div>
+          ${renderStatusBadge(b.status)}
+        </div>
+
+        <div class="chat-list">
+          ${msgs.length ? msgs.map(m => {
+            const mine = u && m.senderId === u.id;
+            return `
+              <div class="chat-bubble ${mine ? "mine" : "theirs"}">
+                <div class="xs fw-bold" style="opacity:0.78;margin-bottom:2px;">${esc(m.senderName)}</div>
+                <div>${esc(m.text)}</div>
+              </div>
+            `;
+          }).join("") : `<div class="empty-state" style="margin:auto;"><div class="tiny muted">No messages yet. Say hello to coordinate arrival details in Abuja.</div></div>`}
+        </div>
+
+        <form id="chat-form" class="chat-composer">
+          <input id="chat-input" class="input flex-1" type="text" placeholder="Type a message..." required />
+          <button type="submit" class="btn btn-primary" style="min-width:48px;padding:0 14px;" aria-label="Send">${ICONS.send}</button>
+        </form>
+      </div>
+    `;
+  }
+
+  function renderArtisanDashboard() {
+    const w = myWorkman();
+    if (!w) {
+      return `
+        <div class="app-content">
+          <div class="topbar"><span class="topbar-title">Artisan Dashboard</span></div>
+          <div class="page-pad">
+            <div class="empty-state">
+              <div class="empty-icon">${ICONS.briefcase}</div>
+              <div class="h-md">Offer Your Skills in Abuja</div>
+              <p class="tiny muted" style="max-width:300px;">Register as a Plumber, Electrician, AC Tech, Cleaner, or other trade to receive bookings and keep 100% of your Workman Price.</p>
+              <button class="btn btn-primary" data-goto="onboarding">Register as a Workman</button>
+            </div>
+          </div>
+        </div>
+        ${renderBottomNav()}
+      `;
+    }
+
+    const jobs = db.bookings.filter(b => b.workmanId === w.id).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    const activeJobs = jobs.filter(b => b.status === "accepted" || b.status === "in_progress");
+    const pendingBal = jobs
+      .filter(b => b.paymentStatus === "paid" && !b.payoutReleased && b.status !== "cancelled" && b.status !== "disputed")
+      .reduce((s, b) => s + resolvedBookingPayout(b), 0);
+    const earnedTotal = jobs
+      .filter(b => b.payoutReleased && b.status === "completed")
+      .reduce((s, b) => s + resolvedBookingPayout(b), 0);
+    const withdrawnTotal = db.walletTxns
+      .filter(t => t.workmanId === w.id && t.type === "withdrawal")
+      .reduce((s, t) => s + (t.amountNgn || 0), 0);
+    const availableBal = Math.max(0, earnedTotal - withdrawnTotal);
+    const txns = db.walletTxns.filter(t => t.workmanId === w.id).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    const pro = isProActive(w);
+    const boost = isBoostActive(w);
+
+    return `
+      <div class="app-content">
+        <div class="topbar topbar-emerald">
+          <span class="topbar-title">Artisan Dashboard</span>
+          <button class="icon-btn" id="btn-edit-workman" aria-label="Edit profile">${ICONS.edit}</button>
+        </div>
+
+        <div class="page-pad stack-lg">
+          <div class="card stack-sm">
+            <div class="row-between" style="align-items:flex-start;">
+              <div class="row">
+                <div class="avatar">${w.photoUri ? `<img src="${esc(w.photoUri)}" alt="${esc(w.displayName)}" />` : esc(initials(w.displayName))}</div>
+                <div>
+                  <div class="h-sm">${esc(w.displayName)}</div>
+                  <div class="tiny muted">${esc(w.skill)} • ${esc(w.area)}, Abuja</div>
+                  <div class="row-wrap" style="margin-top:4px;gap:4px;">
+                    ${renderStatusBadge(w.approvalStatus)}
+                    ${pro ? `<span class="badge badge-amber">${ICONS.bolt} Pro (8%)</span>` : `<span class="badge badge-gray">Free (10%)</span>`}
+                    ${boost ? `<span class="badge badge-blue">Boosted</span>` : ""}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pb-divider"></div>
+            <div class="row-between">
+              <span class="fw-semibold">Availability Status</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-avail" ${w.available ? "checked" : ""} />
+                <span class="switch-track"></span>
+                <span class="tiny fw-bold">${w.available ? "Available" : "Busy"}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Wallet Card -->
+          <div class="wallet-card stack-md">
+            <div class="row-between">
+              <div>
+                <div style="font-size:12px;opacity:0.85;">Available Balance</div>
+                <div style="font-family:var(--font-display);font-size:28px;font-weight:800;">${formatNaira(availableBal)}</div>
+              </div>
+              <button class="btn btn-amber btn-sm" id="btn-withdraw">Withdraw</button>
+            </div>
+            <div class="grid-2">
+              <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:10px;">
+                <div style="font-size:11px;opacity:0.85;">Pending Balance</div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:16px;">${formatNaira(pendingBal)}</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:10px;">
+                <div style="font-size:11px;opacity:0.85;">Total Earnings</div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:16px;">${formatNaira(earnedTotal)}</div>
+              </div>
+            </div>
+            <div style="font-size:11.5px;opacity:0.88;">You receive 100% of your Workman Price. Service Fee &amp; ₦500 Booking Fee are paid on top by customers.</div>
+          </div>
+
+          <!-- Pro & Boost Growth Cards -->
+          <div class="grid-2">
+            <div class="card-amber stack-sm" style="justify-content:space-between;">
+              <div>
+                <div class="label-strong">Pro Plan</div>
+                <div class="h-sm">₦5,000/mo</div>
+                <div class="xs">Unlimited jobs • 8% fee • Verified badge • Boost included</div>
+              </div>
+              <button class="btn btn-primary btn-sm btn-block" id="btn-sub-pro">${pro ? "Pro Active" : "Upgrade"}</button>
+            </div>
+            <div class="card-soft stack-sm" style="justify-content:space-between;">
+              <div>
+                <div class="label-strong">7-Day Boost</div>
+                <div class="h-sm">₦2,000</div>
+                <div class="xs">Priority Abuja search placement &amp; Boosted badge</div>
+              </div>
+              <button class="btn btn-emerald-outline btn-sm btn-block" id="btn-buy-boost">${boost ? "Boost Active" : "Boost Profile"}</button>
+            </div>
+          </div>
+
+          <!-- My Jobs -->
+          <div class="stack-sm">
+            <div class="row-between">
+              <div class="h-sm">My Jobs (${jobs.length})</div>
+              <span class="xs muted">${pro ? "Unlimited active" : `${activeJobs.length}/${PRICING.FREE_MAX_ACTIVE_JOBS} active (Free)`}</span>
+            </div>
+            ${jobs.length ? jobs.map(j => `
+              <div class="card stack-sm">
+                <div class="row-between">
+                  <div>
+                    <div class="label-strong">${esc(j.customerName)}</div>
+                    <div class="tiny muted">${esc(j.scheduledDate)} • ${esc(j.scheduledTime)}</div>
+                  </div>
+                  <div class="stack-sm" style="gap:3px;align-items:flex-end;">
+                    ${renderStatusBadge(j.status)}
+                    ${renderPayBadge(j.paymentStatus)}
+                  </div>
+                </div>
+                <div class="tiny muted">${ICONS.pin} ${esc(j.location)}</div>
+                <p class="tiny">${esc(j.description)}</p>
+                <div class="tiny fw-bold text-emerald">Your Payout: ${formatNaira(resolvedBookingPayout(j))}</div>
+                <div class="row-wrap" style="gap:6px;">
+                  <button class="btn btn-outline btn-sm" data-open-chat="${esc(j.id)}">${ICONS.chat} Chat</button>
+                  ${j.status === "pending" ? `
+                    <button class="btn btn-primary btn-sm flex-1" data-job-action="accept" data-job-id="${esc(j.id)}">Accept</button>
+                    <button class="btn btn-danger btn-sm" data-job-action="reject" data-job-id="${esc(j.id)}">Reject</button>
+                  ` : ""}
+                  ${j.status === "accepted" ? `<button class="btn btn-primary btn-sm flex-1" data-job-action="start" data-job-id="${esc(j.id)}">Start Job</button>` : ""}
+                  ${j.status === "in_progress" ? `<button class="btn btn-primary btn-sm flex-1" data-job-action="complete" data-job-id="${esc(j.id)}">Mark Completed</button>` : ""}
+                </div>
+              </div>
+            `).join("") : `<div class="empty-state"><div class="tiny muted">No job requests yet.</div></div>`}
+          </div>
+
+          <!-- Bank Account -->
+          <form id="bank-form" class="card stack-sm">
+            <div class="h-sm">Bank Account Details</div>
+            <div class="field">
+              <label for="bk-bank">Nigerian Bank</label>
+              <select id="bk-bank" class="select">
+                ${NIGERIAN_BANKS.map(bn => `<option value="${esc(bn)}" ${w.bankName === bn ? "selected" : ""}>${esc(bn)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="bk-acct-num">Account Number (10 digits)</label>
+              <input id="bk-acct-num" class="input" type="text" maxlength="10" placeholder="0123456789" value="${esc(w.accountNumber || "")}" required />
+            </div>
+            <div class="field">
+              <label for="bk-acct-name">Account Name</label>
+              <input id="bk-acct-name" class="input" type="text" placeholder="Account holder name" value="${esc(w.accountName || "")}" required />
+            </div>
+            <button type="submit" class="btn btn-emerald-outline btn-block">Save Bank Details</button>
+          </form>
+
+          <!-- Transaction History -->
+          <div class="card stack-sm">
+            <div class="h-sm">Transaction History</div>
+            ${txns.length ? txns.map(t => `
+              <div class="pb-row" style="border-bottom:1px solid var(--surface-variant);padding:8px 0;">
+                <div>
+                  <div class="tiny fw-bold">${esc(t.title)}</div>
+                  <div class="xs muted">${esc(t.dateLabel)} • ${esc(t.status)}</div>
+                </div>
+                <span class="tiny fw-bold ${t.type === "withdrawal" ? "text-red" : "text-green"}">${t.type === "withdrawal" ? "-" : "+"}${formatNaira(t.amountNgn)}</span>
+              </div>
+            `).join("") : `<div class="tiny muted">No wallet transactions yet.</div>`}
+          </div>
+        </div>
+      </div>
+      ${renderBottomNav()}
+    `;
+  }
+
+  function renderAdminLoginScreen() {
+    const hasPw = Boolean(adminAuth && adminAuth.hash);
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-goto="${currentUser() ? "home" : "auth"}" aria-label="Back">${ICONS.back}</button>
+            <span class="topbar-title">Admin Access</span>
+          </div>
+        </div>
+
+        <div class="page-pad" style="flex:1;justify-content:center;max-width:440px;margin:0 auto;width:100%;">
+          <div class="stack-md" style="align-items:center;text-align:center;margin-bottom:8px;">
+            <div style="width:64px;height:64px;border-radius:18px;background:var(--emerald-primary);color:var(--amber-accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);">
+              ${ICONS.shield}
+            </div>
+            <h1 class="h-md">${hasPw ? "Workman NG Admin Login" : "Set Admin Password"}</h1>
+            <p class="tiny muted">
+              ${hasPw
+                ? "Sign in with your administrator credentials to manage users, workmen, bookings, payments, and settings."
+                : `Create your own password for ${ADMIN_EMAIL}. You can change it anytime in Admin Settings.`}
+            </p>
+            ${!hasPw ? `<div class="badge badge-emerald">First-time setup • Minimum ${ADMIN_MIN_PW} characters</div>` : ""}
+          </div>
+
+          <form id="admin-login-form" class="card stack-md">
+            <div class="field">
+              <label for="adm-email">Admin Email</label>
+              <div class="input-wrap">
+                <span class="input-leading">${ICONS.mail}</span>
+                <input id="adm-email" class="input has-leading" type="email" placeholder="${ADMIN_EMAIL}" value="${!hasPw ? ADMIN_EMAIL : ""}" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="adm-pw">${hasPw ? "Password" : "Create Password"}</label>
+              <div class="input-wrap">
+                <span class="input-leading">${ICONS.lock}</span>
+                <input id="adm-pw" class="input has-leading has-trailing" type="${ui.adminShowPw ? "text" : "password"}" placeholder="Enter password" required minlength="${ADMIN_MIN_PW}" />
+                <button type="button" class="input-trailing" id="toggle-adm-pw" aria-label="Toggle password visibility">${ui.adminShowPw ? ICONS.eyeOff : ICONS.eye}</button>
+              </div>
+            </div>
+            ${!hasPw ? `
+              <div class="field">
+                <label for="adm-pw-confirm">Confirm Password</label>
+                <div class="input-wrap">
+                  <span class="input-leading">${ICONS.lock}</span>
+                  <input id="adm-pw-confirm" class="input has-leading" type="${ui.adminShowPw ? "text" : "password"}" placeholder="Re-enter password" required minlength="${ADMIN_MIN_PW}" />
+                </div>
+              </div>
+            ` : ""}
+            <button type="submit" class="btn btn-primary btn-block">${hasPw ? "Log In" : "Set Password & Log In"}</button>
+          </form>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAdminDashboard() {
+    if (!ui.adminLoggedIn) return renderAdminLoginScreen();
+
+    const paidBookings = db.bookings.filter(b => b.paymentStatus === "paid");
+    const commissionRev = paidBookings.reduce((s, b) => s + (b.serviceFeeNgn || 0), 0);
+    const bookingFeeRev = paidBookings.reduce((s, b) => s + (b.bookingFeeNgn || 0), 0);
+    const proRev = db.payments.filter(p => p.category === "pro_plan" && p.status === "paid").reduce((s, p) => s + (p.amountNgn || 0), 0);
+    const boostRev = db.payments.filter(p => p.category === "boost" && p.status === "paid").reduce((s, p) => s + (p.amountNgn || 0), 0);
+    const platformRevenue = commissionRev + bookingFeeRev + proRev + boostRev;
+    const totalPaidWorkmen = paidBookings.reduce((s, b) => s + resolvedBookingPayout(b), 0);
+    const disputes = db.bookings.filter(b => b.status === "disputed");
+
+    const tabs = [
+      { id: "revenue", label: "Revenue" },
+      { id: "users", label: "Users" },
+      { id: "workmen", label: "Workmen" },
+      { id: "bookings", label: "Bookings" },
+      { id: "payments", label: "Payments" },
+      { id: "disputes", label: `Disputes${disputes.length ? ` (${disputes.length})` : ""}` },
+      { id: "settings", label: "Settings" }
+    ];
+
+    let tabBody = "";
+    if (ui.adminTab === "revenue") {
+      tabBody = `
+        <div class="card-emerald row-between">
+          <div>
+            <div class="label-strong" style="color:var(--emerald-dark);">${esc(paystackModeBadge())}</div>
+            <div class="xs muted">API key hidden for security</div>
+          </div>
+          <span class="badge badge-solid-green">Protected</span>
+        </div>
+        <div class="card stack-sm">
+          <div class="h-sm">Platform Earnings Breakdown</div>
+          <div class="pb-row"><span class="muted">Service Fee Commission</span><span class="fw-bold">${formatNaira(commissionRev)}</span></div>
+          <div class="pb-row"><span class="muted">Booking Fees (₦500/job)</span><span class="fw-bold">${formatNaira(bookingFeeRev)}</span></div>
+          <div class="pb-row"><span class="muted">Pro Subscriptions (₦5,000/mo)</span><span class="fw-bold">${formatNaira(proRev)}</span></div>
+          <div class="pb-row"><span class="muted">7-Day Profile Boosts</span><span class="fw-bold">${formatNaira(boostRev)}</span></div>
+          <div class="pb-divider"></div>
+          <div class="pb-row"><span class="label-strong">Total Platform Revenue</span><span class="h-sm text-emerald">${formatNaira(platformRevenue)}</span></div>
+          <div class="pb-row"><span class="label-strong">Total Paid to Workmen</span><span class="h-sm" style="color:var(--dark-ink);">${formatNaira(totalPaidWorkmen)}</span></div>
+          <div class="xs muted">Note: Commission and ₦500 booking fee are paid on top by customers, so workmen receive the full Workman Price.</div>
+        </div>
+      `;
+    } else if (ui.adminTab === "users") {
+      tabBody = db.users.length ? db.users.map(u => `
+        <div class="card row-between">
+          <div>
+            <div class="label-strong">${esc(u.fullName)}</div>
+            <div class="xs muted">${esc(u.email)}${u.phone ? ` • ${esc(u.phone)}` : ""}</div>
+          </div>
+          <span class="badge badge-emerald">${esc(u.role)}</span>
+        </div>
+      `).join("") : `<div class="empty-state"><div class="tiny muted">No registered users yet.</div></div>`;
+    } else if (ui.adminTab === "workmen") {
+      tabBody = db.workmen.length ? db.workmen.map(w => `
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <div class="label-strong">${esc(w.displayName)}</div>
+              <div class="xs muted">${esc(w.skill)} • ${esc(w.area)}, Abuja • ${formatNaira(w.startingPriceNgn)}</div>
+            </div>
+            ${renderStatusBadge(w.approvalStatus)}
+          </div>
+          <div class="row" style="gap:8px;">
+            ${w.approvalStatus !== "approved" ? `<button class="btn btn-primary btn-sm flex-1" data-adm-wm="approved" data-wm-id="${esc(w.id)}">Approve</button>` : ""}
+            ${w.approvalStatus !== "rejected" ? `<button class="btn btn-danger btn-sm flex-1" data-adm-wm="rejected" data-wm-id="${esc(w.id)}">Reject</button>` : ""}
+          </div>
+        </div>
+      `).join("") : `<div class="empty-state"><div class="tiny muted">No workman applications yet.</div></div>`;
+    } else if (ui.adminTab === "bookings") {
+      tabBody = db.bookings.length ? db.bookings.map(b => `
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div class="label-strong">${esc(b.customerName)} → ${esc(b.workmanName)}</div>
+            <div class="row" style="gap:4px;">${renderStatusBadge(b.status)} ${renderPayBadge(b.paymentStatus)}</div>
+          </div>
+          <div class="xs muted">${esc(b.location)} • ${esc(b.scheduledDate)}</div>
+          <div class="xs">Customer Paid: <b>${formatNaira(b.totalPriceNgn)}</b> • Workman Payout: <b>${formatNaira(resolvedBookingPayout(b))}</b></div>
+        </div>
+      `).join("") : `<div class="empty-state"><div class="tiny muted">No bookings yet.</div></div>`;
+    } else if (ui.adminTab === "payments") {
+      tabBody = db.payments.length ? db.payments.map(p => `
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div class="label-strong">${esc(p.itemTitle)}</div>
+            <span class="fw-bold text-emerald">${formatNaira(p.amountNgn)}</span>
+          </div>
+          <div class="xs muted">${esc(p.customerName || "Member")} • ${esc(p.method)} • Ref: ${esc(p.reference)}</div>
+          <div class="row-between">
+            <span class="xs muted">Platform: ${formatNaira((p.commissionNgn || 0) + (p.bookingFeeNgn || 0))} • Payout: ${formatNaira(p.workmanPayoutNgn || 0)}</span>
+            ${renderPayBadge(p.status)}
+          </div>
+        </div>
+      `).join("") : `<div class="empty-state"><div class="tiny muted">No payments recorded yet.</div></div>`;
+    } else if (ui.adminTab === "disputes") {
+      tabBody = disputes.length ? disputes.map(b => `
+        <div class="card-danger stack-sm">
+          <div class="label-strong">${esc(b.customerName)} vs ${esc(b.workmanName)}</div>
+          <p class="tiny">${esc(b.disputeReason || "Reported issue.")}</p>
+          <div class="row" style="gap:8px;">
+            <button class="btn btn-primary btn-sm flex-1" data-resolve-dispute="complete" data-bk-id="${esc(b.id)}">Release to Workman</button>
+            <button class="btn btn-danger btn-sm flex-1" data-resolve-dispute="refund" data-bk-id="${esc(b.id)}">Refund Customer</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty-state"><div class="tiny muted">No open disputes.</div></div>`;
+    } else {
+      tabBody = `
+        <form id="adm-paystack-form" class="card stack-md">
+          <div class="row-between">
+            <div class="h-sm">Paystack Settings</div>
+            <span class="badge ${db.paystack.mode === "live" ? "badge-solid-green" : "badge-amber"}">${esc(paystackModeBadge())}</span>
+          </div>
+          <p class="tiny muted">For security, the Paystack API key is never displayed on screen. Only the active mode status is shown.</p>
+          <div class="field">
+            <label for="adm-ps-key">Update Paystack Public Key (masked)</label>
+            <input id="adm-ps-key" class="input" type="password" placeholder="Paste pk_test_... or pk_live_..." autocomplete="off" />
+          </div>
+          <div class="row" style="gap:8px;">
+            <button type="submit" class="btn btn-primary btn-sm flex-1">Save Key</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-ps-reset">Restore Test Mode</button>
+          </div>
+        </form>
+
+        <form id="adm-pw-change-form" class="card stack-md">
+          <div class="h-sm">Admin Password Settings</div>
+          <div class="xs muted">Account: <b>${ADMIN_EMAIL}</b></div>
+          <div class="field">
+            <label for="adm-old-pw">Current Password</label>
+            <input id="adm-old-pw" class="input" type="password" placeholder="Enter current password" required />
+          </div>
+          <div class="field">
+            <label for="adm-new-pw">New Password</label>
+            <input id="adm-new-pw" class="input" type="password" placeholder="Minimum ${ADMIN_MIN_PW} characters" required minlength="${ADMIN_MIN_PW}" />
+          </div>
+          <div class="field">
+            <label for="adm-new-pw2">Confirm New Password</label>
+            <input id="adm-new-pw2" class="input" type="password" placeholder="Re-enter new password" required minlength="${ADMIN_MIN_PW}" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Update Admin Password</button>
+        </form>
+      `;
+    }
+
+    return `
+      <div class="app-content">
+        <div class="topbar topbar-emerald">
+          <div class="topbar-left">
+            <span class="topbar-title">Admin Control Panel</span>
+          </div>
+          <button class="btn btn-amber btn-sm" id="btn-admin-logout" style="min-height:40px;">${ICONS.logout} Logout</button>
+        </div>
+
+        <div class="page-pad stack-md">
+          <div class="grid-2">
+            <div class="stat-card"><span class="stat-value">${db.users.length}</span><span class="stat-label">Users</span></div>
+            <div class="stat-card"><span class="stat-value">${db.workmen.length}</span><span class="stat-label">Workmen</span></div>
+            <div class="stat-card"><span class="stat-value">${db.bookings.length}</span><span class="stat-label">Bookings</span></div>
+            <div class="stat-card"><span class="stat-value text-emerald">${formatNaira(platformRevenue)}</span><span class="stat-label">Revenue</span></div>
+          </div>
+
+          <div class="h-scroll">
+            ${tabs.map(t => `<button class="chip ${ui.adminTab === t.id ? "active" : ""}" data-adm-tab="${t.id}">${esc(t.label)}</button>`).join("")}
+          </div>
+
+          <div class="stack-md">${tabBody}</div>
+        </div>
+      </div>
+      ${renderBottomNav()}
+    `;
+  }
+
+  function renderRefundPolicyScreen() {
+    const sections = [
+      ["1. Full Refund Before Workman Accepts", "If you cancel a booking while its status is still Pending (before the workman accepts the job), Workman Nigeria automatically marks your payment as Refunded and returns 100% of the total amount paid (Workman Price + Service Fee + ₦500 Booking Fee)."],
+      ["2. Workman No-Show Guarantee", "If a workman accepts your booking but fails to show up at the scheduled date and time, tap 'Report Dispute' in My Bookings. Our Admin team reviews the report and issues a full refund back to your original Paystack method."],
+      ["3. Quality Disputes & Partial/Full Resolution", "If a job is incomplete or does not match the agreed scope, report a dispute before marking the job Completed. Funds are held from the workman's Available Wallet until Admin resolves the dispute."],
+      ["4. Pro Subscriptions & Profile Boosts", "Pro Plan (₦5,000/month) and 7-Day City Boost (₦2,000) activate priority search visibility immediately upon Paystack confirmation and are non-refundable once active."]
+    ];
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-goto="${currentUser() ? "home" : "auth"}" aria-label="Back">${ICONS.back}</button>
+            <span class="topbar-title">Refund Policy</span>
+          </div>
+        </div>
+        <div class="page-pad stack-md">
+          <div class="card-emerald stack-sm">
+            <div style="color:var(--emerald-primary);">${ICONS.shield}</div>
+            <div class="h-sm" style="color:var(--emerald-dark);">100% Customer Payment Protection</div>
+            <p class="tiny">Your Paystack payment stays protected until your artisan arrives and completes the agreed service.</p>
+          </div>
+          ${sections.map(([t, b]) => `
+            <div class="card stack-sm"><div class="label-strong">${esc(t)}</div><p class="tiny muted">${esc(b)}</p></div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTermsScreen() {
+    const sections = [
+      ["1. Booking Fees & Platform Commission", "Customer bookings include the Workman Price, a Service Fee (10% for Free Plan artisans, 8% for Verified Pro artisans), and a flat ₦500 Booking Fee. Payments are processed via Paystack Card, Bank Transfer, or USSD."],
+      ["2. Workman Wallet & Payouts", "When a customer marks an accepted or in-progress job as Completed, the full Workman Price moves from Pending Balance to Available Balance. The Service Fee (10% Free / 8% Pro) and flat ₦500 Booking Fee are paid by the customer on top and are not deducted from the workman. Workmen must save a valid Nigerian bank account to withdraw."],
+      ["3. Free vs Pro Plan", "Free Plan artisans can handle up to 3 active jobs at a time at a 10% commission rate. Pro Plan (₦5,000/month) unlocks unlimited active jobs, 8% commission, Verified Pro badge, included boost, and top search placement."],
+      ["4. Conduct, Verification & Disputes", "All artisans must provide accurate trade details and valid identification for verification. Abusive conduct, off-platform fee evasion, or repeated no-shows may result in account suspension."]
+    ];
+    return `
+      <div class="app-content no-nav">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" data-goto="${currentUser() ? "home" : "auth"}" aria-label="Back">${ICONS.back}</button>
+            <span class="topbar-title">Terms of Service</span>
+          </div>
+        </div>
+        <div class="page-pad stack-md">
+          <div class="card-emerald stack-sm">
+            <div style="color:var(--emerald-primary);">${ICONS.gavel}</div>
+            <div class="h-sm" style="color:var(--emerald-dark);">Workman Nigeria Marketplace Terms</div>
+            <p class="tiny">Transparent pricing, verified Nigerian artisans, and safe escrow settlement.</p>
+          </div>
+          ${sections.map(([t, b]) => `
+            <div class="card stack-sm"><div class="label-strong">${esc(t)}</div><p class="tiny muted">${esc(b)}</p></div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // MAIN RENDER + EVENT BINDING
+  // =========================================================================
+  function render() {
+    const root = document.getElementById("app-root");
+    let html = "";
+    switch (ui.route) {
+      case "auth": html = renderAuthScreen(); break;
+      case "onboarding": html = renderOnboardingScreen(); break;
+      case "home": html = renderHomeScreen(); break;
+      case "explore": html = renderExploreScreen(); break;
+      case "profile": html = renderProfileScreen(); break;
+      case "booking": html = renderBookingScreen(); break;
+      case "checkout": html = renderCheckoutScreen(); break;
+      case "bookings": html = renderBookingsScreen(); break;
+      case "chat": html = renderChatScreen(); break;
+      case "artisan": html = renderArtisanDashboard(); break;
+      case "admin_login": html = renderAdminLoginScreen(); break;
+      case "admin": html = renderAdminDashboard(); break;
+      case "refund_policy": html = renderRefundPolicyScreen(); break;
+      case "terms": html = renderTermsScreen(); break;
+      default: html = renderHomeScreen();
+    }
+    root.innerHTML = html;
+    bindEvents();
+  }
+
+  function requireUserOrAuth(nextMessage) {
+    if (!currentUser()) {
+      toast(nextMessage || "Please sign in first.");
+      setRoute("auth");
+      return false;
+    }
+    return true;
+  }
+
+  function bindLongPress(el) {
+    let timer = null;
+    const start = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        setRoute(ui.adminLoggedIn ? "admin" : "admin_login");
+      }, 650);
+    };
+    const cancel = () => { clearTimeout(timer); timer = null; };
+    el.addEventListener("pointerdown", start);
+    el.addEventListener("pointerup", cancel);
+    el.addEventListener("pointerleave", cancel);
+    el.addEventListener("pointercancel", cancel);
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+
+  function handleSearchCheck(val) {
+    if (String(val || "").trim().toLowerCase() === "/admin") {
+      ui.searchQuery = "";
+      setRoute(ui.adminLoggedIn ? "admin" : "admin_login");
+      return true;
+    }
+    return false;
+  }
+
+  function bindEvents() {
+    // Long-press secret /admin logo triggers
+    document.querySelectorAll("[data-logo-longpress]").forEach(bindLongPress);
+
+    // Bottom nav
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-nav");
+        if ((target === "bookings" || target === "artisan") && !requireUserOrAuth("Sign in to view this section.")) return;
+        setRoute(target);
+      });
+    });
+
+    // Generic goto buttons
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-goto");
+        if (target === "onboarding" && !requireUserOrAuth("Please sign in to choose your role.")) return;
+        setRoute(target);
+      });
+    });
+
+    // Sign out
+    const signOutBtn = document.getElementById("btn-signout");
+    if (signOutBtn) {
+      signOutBtn.addEventListener("click", () => {
+        db.currentUserId = null;
+        ui.adminLoggedIn = false;
+        saveDb();
+        toast("Signed out.");
+        setRoute("auth");
+      });
+    }
+
+    // AUTH SCREEN
+    document.querySelectorAll("[data-auth-tab]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.authTab = btn.getAttribute("data-auth-tab"); render(); });
+    });
+    const toggleAuthPw = document.getElementById("toggle-auth-pw");
+    if (toggleAuthPw) toggleAuthPw.addEventListener("click", () => { ui.showAuthPw = !ui.showAuthPw; render(); });
+
+    const authForm = document.getElementById("auth-form");
+    if (authForm) {
+      authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("auth-email").value.trim().toLowerCase();
+        const pw = document.getElementById("auth-pw").value;
+        if (ui.authTab === "signup") {
+          const name = document.getElementById("auth-name").value.trim();
+          const phone = document.getElementById("auth-phone").value.trim();
+          if (db.users.some(u => u.email === email)) {
+            toast("An account with this email already exists. Please sign in.", "error");
+            return;
+          }
+          const salt = randomSalt();
+          const pwHash = await hashPassword(pw, salt);
+          const user = { id: uid("usr"), fullName: name, email, phone, role: "customer", city: "Abuja", salt, pwHash, createdAtMs: Date.now() };
+          db.users.push(user);
+          db.currentUserId = user.id;
+          saveDb();
+          toast("Account created!", "success");
+          setRoute("onboarding");
+        } else {
+          const user = db.users.find(u => u.email === email);
+          if (!user) {
+            toast("Account not found. Switch to Create Account to sign up.", "error");
+            return;
+          }
+          const check = await hashPassword(pw, user.salt);
+          if (check !== user.pwHash) {
+            toast("Incorrect password.", "error");
+            return;
+          }
+          db.currentUserId = user.id;
+          saveDb();
+          toast(`Welcome back, ${user.fullName.split(" ")[0]}!`, "success");
+          setRoute("home");
+        }
+      });
+    }
+
+    // ONBOARDING SCREEN
+    document.querySelectorAll("[data-select-role]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.onboardingRole = btn.getAttribute("data-select-role"); render(); });
+    });
+    document.querySelectorAll("[data-toggle-skill]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const s = btn.getAttribute("data-toggle-skill");
+        if (ui.onboardingSelectedSkills.includes(s)) {
+          if (ui.onboardingSelectedSkills.length > 1) {
+            ui.onboardingSelectedSkills = ui.onboardingSelectedSkills.filter(x => x !== s);
+          }
+        } else {
+          ui.onboardingSelectedSkills = [...ui.onboardingSelectedSkills, s];
+        }
+        render();
+      });
+    });
+    const obArea = document.getElementById("ob-area");
+    if (obArea) obArea.addEventListener("change", () => { ui.onboardingAreaChoice = obArea.value; render(); });
+    const obCustom = document.getElementById("ob-custom-area");
+    if (obCustom) obCustom.addEventListener("input", () => { ui.onboardingCustomArea = obCustom.value; });
+    const obPhoto = document.getElementById("ob-photo");
+    if (obPhoto) obPhoto.addEventListener("change", async () => {
+      if (obPhoto.files && obPhoto.files[0]) {
+        ui.onboardingPhoto = await readImageFile(obPhoto.files[0], 480);
+        render();
+      }
+    });
+    const obId = document.getElementById("ob-id");
+    if (obId) obId.addEventListener("change", async () => {
+      if (obId.files && obId.files[0]) {
+        ui.onboardingIdDoc = await readImageFile(obId.files[0], 640);
+        render();
+      }
+    });
+
+    const obForm = document.getElementById("onboarding-form");
+    if (obForm) {
+      obForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = currentUser();
+        if (!u) return setRoute("auth");
+        const area = ui.onboardingAreaChoice === OTHER_ABUJA_AREA
+          ? ui.onboardingCustomArea.trim()
+          : ui.onboardingAreaChoice;
+        if (!area) {
+          toast("Please enter your Abuja area.", "error");
+          return;
+        }
+        u.role = ui.onboardingRole;
+        u.city = "Abuja";
+        if (ui.onboardingRole === "workman") {
+          const displayName = document.getElementById("ob-name").value.trim();
+          const phone = document.getElementById("ob-phone").value.trim();
+          const experienceYears = Math.max(1, Number(document.getElementById("ob-exp").value) || 1);
+          const startingPriceNgn = Math.max(1000, Number(document.getElementById("ob-price").value) || 5000);
+          const about = document.getElementById("ob-about").value.trim();
+          let w = myWorkman();
+          if (w) {
+            Object.assign(w, {
+              displayName, phone, experienceYears, startingPriceNgn, about,
+              skill: ui.onboardingSelectedSkills[0],
+              skills: [...ui.onboardingSelectedSkills],
+              city: SERVED_CITY, area,
+              photoUri: ui.onboardingPhoto || w.photoUri,
+              idDocUri: ui.onboardingIdDoc || w.idDocUri
+            });
+          } else {
+            w = {
+              id: uid("wm"),
+              ownerId: u.id,
+              displayName,
+              skill: ui.onboardingSelectedSkills[0],
+              skills: [...ui.onboardingSelectedSkills],
+              city: SERVED_CITY,
+              area,
+              phone,
+              about,
+              experienceYears,
+              startingPriceNgn,
+              rating: 5.0,
+              reviewCount: 0,
+              jobsDone: 0,
+              verified: false,
+              available: true,
+              approvalStatus: "approved", // Listed immediately in standalone mode; Admin can approve/reject
+              photoUri: ui.onboardingPhoto || "",
+              idDocUri: ui.onboardingIdDoc || "",
+              pastWorkImages: [],
+              priceList: [],
+              planTier: "free",
+              proExpiresAtMillis: 0,
+              boosted: false,
+              boostExpiresAtMillis: 0,
+              bankName: NIGERIAN_BANKS[0],
+              accountNumber: "",
+              accountName: "",
+              createdAtMs: Date.now()
+            };
+            db.workmen.push(w);
+          }
+          u.workmanId = w.id;
+          saveDb();
+          toast("Artisan profile saved!", "success");
+          setRoute("artisan");
+        } else {
+          saveDb();
+          toast(`Location set to ${area}, Abuja`, "success");
+          setRoute("home");
+        }
+      });
+    }
+
+    // HOME & EXPLORE SEARCH
+    ["home", "explore"].forEach(prefix => {
+      const form = document.getElementById(`${prefix}-search-form`);
+      const input = document.getElementById(`${prefix}-search-input`);
+      if (input) {
+        input.addEventListener("input", () => {
+          if (handleSearchCheck(input.value)) return;
+          ui.searchQuery = input.value;
+        });
+      }
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (handleSearchCheck(input.value)) return;
+          ui.searchQuery = input.value;
+          setRoute("explore");
+        });
+      }
+    });
+
+    // AREA & CATEGORY CHIPS
+    document.querySelectorAll("[data-area-chip]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.selectedAreaFilter = btn.getAttribute("data-area-chip"); render(); });
+    });
+    document.querySelectorAll("[data-cat-chip]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.selectedCategoryFilter = btn.getAttribute("data-cat-chip"); render(); });
+    });
+    document.querySelectorAll("[data-pick-cat]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.selectedCategoryFilter = btn.getAttribute("data-pick-cat"); setRoute("explore"); });
+    });
+
+    // Explore Filter Modal
+    const openFiltersBtn = document.getElementById("btn-open-filters");
+    if (openFiltersBtn) {
+      openFiltersBtn.addEventListener("click", () => {
+        openModal(`
+          <div class="row-between"><div class="h-sm">Filter Artisans</div><button class="icon-btn" id="m-close">${ICONS.x}</button></div>
+          <div class="field">
+            <label for="f-max-price">Max Starting Price (₦, 0 = Any)</label>
+            <input id="f-max-price" class="input" type="number" min="0" step="1000" value="${ui.advFilters.maxPrice}" />
+          </div>
+          <div class="field">
+            <label for="f-min-rating">Minimum Rating</label>
+            <select id="f-min-rating" class="select">
+              <option value="0" ${ui.advFilters.minRating === 0 ? "selected" : ""}>Any rating</option>
+              <option value="3" ${ui.advFilters.minRating === 3 ? "selected" : ""}>3.0+ stars</option>
+              <option value="4" ${ui.advFilters.minRating === 4 ? "selected" : ""}>4.0+ stars</option>
+              <option value="4.5" ${ui.advFilters.minRating === 4.5 ? "selected" : ""}>4.5+ stars</option>
+            </select>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="f-avail" ${ui.advFilters.availableOnly ? "checked" : ""} />
+            <span class="switch-track"></span>
+            <span class="fw-semibold">Available now only</span>
+          </label>
+          <div class="row" style="gap:8px;">
+            <button type="button" class="btn btn-outline flex-1" id="f-reset">Reset</button>
+            <button type="button" class="btn btn-primary flex-1" id="f-apply">Apply Filters</button>
+          </div>
+        `, () => {
+          document.getElementById("m-close").onclick = closeModal;
+          document.getElementById("f-reset").onclick = () => {
+            ui.advFilters = { maxPrice: 0, minRating: 0, availableOnly: false };
+            closeModal(); render();
+          };
+          document.getElementById("f-apply").onclick = () => {
+            ui.advFilters = {
+              maxPrice: Math.max(0, Number(document.getElementById("f-max-price").value) || 0),
+              minRating: Number(document.getElementById("f-min-rating").value) || 0,
+              availableOnly: document.getElementById("f-avail").checked
+            };
+            closeModal(); render();
+          };
+        });
+      });
+    }
+
+    const resetFiltersBtn = document.getElementById("btn-reset-filters");
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener("click", () => {
+        ui.selectedAreaFilter = ALL_AREAS;
+        ui.selectedCategoryFilter = "All";
+        ui.searchQuery = "";
+        ui.advFilters = { maxPrice: 0, minRating: 0, availableOnly: false };
+        render();
+      });
+    }
+
+    // View Profile / Book Artisan
+    document.querySelectorAll("[data-view-profile]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        ui.activeWorkmanId = btn.getAttribute("data-view-profile");
+        setRoute("profile");
+      });
+    });
+
+    document.querySelectorAll("[data-book-artisan]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openPaystackLink(); // Opens https://paystack.shop/pay/33bpx6ix6n in new tab
+        if (!requireUserOrAuth("Sign in to complete your booking.")) return;
+        ui.activeWorkmanId = btn.getAttribute("data-book-artisan");
+        // Keep customer PII and street address intentionally empty!
+        ui.bookingDraft = {
+          date: DATE_SLOTS[0],
+          time: TIME_SLOTS[0],
+          customerName: "",
+          customerPhone: "",
+          areaChoice: ABUJA_AREAS[0],
+          customArea: "",
+          streetAddress: "",
+          description: "",
+          photoDataUrl: ""
+        };
+        setRoute("booking");
+      });
+    });
+
+    // Profile Chat
+    const profileChatBtn = document.getElementById("btn-profile-chat");
+    if (profileChatBtn) {
+      profileChatBtn.addEventListener("click", () => {
+        if (!requireUserOrAuth("Sign in to chat with this artisan.")) return;
+        const u = currentUser();
+        const existingBk = db.bookings.find(b => b.workmanId === ui.activeWorkmanId && b.customerId === u.id);
+        if (existingBk) {
+          ui.activeChatBookingId = existingBk.id;
+          setRoute("chat");
+        } else {
+          toast("Create a booking first to start an in-app chat.");
+        }
+      });
+    }
+
+    // BOOKING FORM
+    document.querySelectorAll("[data-bk-date]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.bookingDraft.date = btn.getAttribute("data-bk-date"); render(); });
+    });
+    document.querySelectorAll("[data-bk-time]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.bookingDraft.time = btn.getAttribute("data-bk-time"); render(); });
+    });
+    const bkBindings = [
+      ["bk-name", "customerName"],
+      ["bk-phone", "customerPhone"],
+      ["bk-custom-area", "customArea"],
+      ["bk-address", "streetAddress"],
+      ["bk-desc", "description"]
+    ];
+    bkBindings.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", () => { ui.bookingDraft[key] = el.value; });
+    });
+    const bkArea = document.getElementById("bk-area");
+    if (bkArea) bkArea.addEventListener("change", () => { ui.bookingDraft.areaChoice = bkArea.value; render(); });
+    const bkPhoto = document.getElementById("bk-photo");
+    if (bkPhoto) bkPhoto.addEventListener("change", async () => {
+      if (bkPhoto.files && bkPhoto.files[0]) {
+        ui.bookingDraft.photoDataUrl = await readImageFile(bkPhoto.files[0], 560);
+        render();
+      }
+    });
+
+    const bookingForm = document.getElementById("booking-form");
+    if (bookingForm) {
+      bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const w = db.workmen.find(x => x.id === ui.activeWorkmanId);
+        const u = currentUser();
+        if (!w || !u) return;
+        const d = ui.bookingDraft;
+        const areaFinal = d.areaChoice === OTHER_ABUJA_AREA ? d.customArea.trim() : d.areaChoice;
+        if (!areaFinal) {
+          toast("Please enter your Abuja area.", "error");
+          return;
+        }
+        const pb = computePricing(w.startingPriceNgn, isProActive(w));
+        const booking = {
+          id: uid("bk"),
+          customerId: u.id,
+          customerName: d.customerName.trim(),
+          customerPhone: d.customerPhone.trim(),
+          workmanId: w.id,
+          workmanName: w.displayName,
+          workmanOwnerId: w.ownerId,
+          workmanSkill: w.skill,
+          scheduledDate: d.date,
+          scheduledTime: d.time,
+          location: `${d.streetAddress.trim()}, ${areaFinal}, Abuja, FCT`,
+          description: d.description.trim(),
+          problemPhotoUri: d.photoDataUrl || "",
+          basePriceNgn: pb.basePriceNgn,
+          serviceFeeNgn: pb.serviceFeeNgn,
+          bookingFeeNgn: pb.bookingFeeNgn,
+          commissionRatePercent: pb.commissionPercent,
+          workmanPayoutNgn: pb.workmanPayoutNgn,
+          totalPriceNgn: pb.totalPriceNgn,
+          status: "pending",
+          paymentStatus: "unpaid",
+          paymentMethod: "",
+          paymentRef: "",
+          payoutReleased: false,
+          disputeReason: "",
+          rated: false,
+          createdAtMs: Date.now()
+        };
+        db.bookings.push(booking);
+        saveDb();
+        ui.activeBookingId = booking.id;
+        openPaystackLink();
+        setRoute("checkout");
+      });
+    }
+
+    // CHECKOUT SCREEN
+    document.querySelectorAll("[data-pay-method]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.checkoutMethod = btn.getAttribute("data-pay-method"); render(); });
+    });
+    const paySuccessBtn = document.getElementById("btn-pay-success");
+    if (paySuccessBtn) {
+      paySuccessBtn.addEventListener("click", () => {
+        const b = db.bookings.find(x => x.id === ui.activeBookingId);
+        if (!b) return;
+        const ref = `PSK_${Date.now().toString(36).toUpperCase()}`;
+        b.paymentStatus = "paid";
+        b.paymentMethod = ui.checkoutMethod;
+        b.paymentRef = ref;
+        db.payments.push({
+          id: uid("pay"),
+          payerUid: b.customerId,
+          customerName: b.customerName,
+          workmanId: b.workmanId,
+          workmanName: b.workmanName,
+          itemTitle: `Booking: ${b.workmanSkill} (${b.workmanName})`,
+          category: "booking",
+          amountNgn: b.totalPriceNgn,
+          commissionNgn: b.serviceFeeNgn,
+          bookingFeeNgn: b.bookingFeeNgn,
+          workmanPayoutNgn: resolvedBookingPayout(b),
+          method: ui.checkoutMethod,
+          reference: ref,
+          status: "paid",
+          bookingId: b.id,
+          createdAtMs: Date.now()
+        });
+        saveDb();
+        toast("Payment successful! Booking is now Paid.", "success");
+        setRoute("bookings");
+      });
+    }
+    const payFailBtn = document.getElementById("btn-pay-fail");
+    if (payFailBtn) {
+      payFailBtn.addEventListener("click", () => {
+        const b = db.bookings.find(x => x.id === ui.activeBookingId);
+        if (!b) return;
+        b.paymentStatus = "failed";
+        saveDb();
+        toast("Test payment marked as failed. You can retry anytime from My Bookings.", "error");
+        setRoute("bookings");
+      });
+    }
+
+    // BOOKINGS ACTIONS
+    document.querySelectorAll("[data-pay-booking]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ui.activeBookingId = btn.getAttribute("data-pay-booking");
+        setRoute("checkout");
+      });
+    });
+    document.querySelectorAll("[data-open-chat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ui.activeChatBookingId = btn.getAttribute("data-open-chat");
+        setRoute("chat");
+      });
+    });
+    document.querySelectorAll("[data-cancel-booking]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const b = db.bookings.find(x => x.id === btn.getAttribute("data-cancel-booking"));
+        if (!b) return;
+        b.status = "cancelled";
+        if (b.paymentStatus === "paid") b.paymentStatus = "refunded";
+        saveDb();
+        toast(b.paymentStatus === "refunded" ? "Booking cancelled & full refund initiated." : "Booking cancelled.");
+        render();
+      });
+    });
+    document.querySelectorAll("[data-complete-booking]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const b = db.bookings.find(x => x.id === btn.getAttribute("data-complete-booking"));
+        if (!b) return;
+        releaseBookingPayout(b);
+        toast(`Completed! ${formatNaira(resolvedBookingPayout(b))} released to workman wallet.`, "success");
+        render();
+      });
+    });
+    document.querySelectorAll("[data-dispute-booking]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-dispute-booking");
+        openModal(`
+          <div class="row-between"><div class="h-sm">Report No-Show / Dispute</div><button class="icon-btn" id="m-close">${ICONS.x}</button></div>
+          <div class="field">
+            <label for="dsp-reason">Describe the issue</label>
+            <textarea id="dsp-reason" class="textarea" placeholder="e.g., Artisan did not arrive or work is incomplete..."></textarea>
+          </div>
+          <button type="button" class="btn btn-danger btn-block" id="dsp-submit">Submit Dispute</button>
+        `, () => {
+          document.getElementById("m-close").onclick = closeModal;
+          document.getElementById("dsp-submit").onclick = () => {
+            const b = db.bookings.find(x => x.id === id);
+            if (!b) return closeModal();
+            b.status = "disputed";
+            b.disputeReason = document.getElementById("dsp-reason").value.trim() || "Reported by customer";
+            saveDb();
+            closeModal();
+            toast("Dispute submitted for Admin review.");
+            render();
+          };
+        });
+      });
+    });
+    document.querySelectorAll("[data-rate-booking]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-rate-booking");
+        let chosenStars = 5;
+        openModal(`
+          <div class="row-between"><div class="h-sm">Rate &amp; Review Artisan</div><button class="icon-btn" id="m-close">${ICONS.x}</button></div>
+          <div class="text-center">
+            <div class="star-row" id="star-picker">
+              ${[1,2,3,4,5].map(n => `<button type="button" class="star-btn on" data-star="${n}" aria-label="${n} star">★</button>`).join("")}
+            </div>
+          </div>
+          <div class="field">
+            <label for="rev-comment">Comment</label>
+            <textarea id="rev-comment" class="textarea" placeholder="Share how the service went..."></textarea>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="rev-submit">Submit Review</button>
+        `, () => {
+          document.getElementById("m-close").onclick = closeModal;
+          document.querySelectorAll("#star-picker [data-star]").forEach(sb => {
+            sb.onclick = () => {
+              chosenStars = Number(sb.getAttribute("data-star"));
+              document.querySelectorAll("#star-picker [data-star]").forEach(x => {
+                x.classList.toggle("on", Number(x.getAttribute("data-star")) <= chosenStars);
+              });
+            };
+          });
+          document.getElementById("rev-submit").onclick = () => {
+            const b = db.bookings.find(x => x.id === id);
+            const u = currentUser();
+            if (!b || !u) return closeModal();
+            db.reviews.push({
+              id: uid("rev"),
+              workmanId: b.workmanId,
+              bookingId: b.id,
+              customerId: u.id,
+              customerName: b.customerName || u.fullName,
+              rating: chosenStars,
+              comment: document.getElementById("rev-comment").value.trim(),
+              createdAtMs: Date.now()
+            });
+            b.rated = true;
+            const w = db.workmen.find(x => x.id === b.workmanId);
+            if (w) {
+              const all = db.reviews.filter(r => r.workmanId === w.id);
+              w.reviewCount = all.length;
+              w.rating = all.reduce((s, r) => s + r.rating, 0) / all.length;
+            }
+            saveDb();
+            closeModal();
+            toast("Thank you for your review!", "success");
+            render();
+          };
+        });
+      });
+    });
+
+    // CHAT COMPOSER
+    const chatForm = document.getElementById("chat-form");
+    if (chatForm) {
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("chat-input");
+        const text = input.value.trim();
+        const u = currentUser();
+        if (!text || !u) return;
+        db.messages.push({
+          id: uid("msg"),
+          bookingId: ui.activeChatBookingId,
+          senderId: u.id,
+          senderName: u.fullName,
+          text,
+          createdAtMs: Date.now()
+        });
+        saveDb();
+        render();
+      });
+    }
+
+    // ARTISAN DASHBOARD
+    const toggleAvail = document.getElementById("toggle-avail");
+    if (toggleAvail) {
+      toggleAvail.addEventListener("change", () => {
+        const w = myWorkman();
+        if (!w) return;
+        w.available = toggleAvail.checked;
+        saveDb();
+        toast(w.available ? "You are now Available" : "You are now marked Busy");
+        render();
+      });
+    }
+
+    const editWmBtn = document.getElementById("btn-edit-workman");
+    if (editWmBtn) {
+      editWmBtn.addEventListener("click", () => {
+        const w = myWorkman();
+        if (!w) return;
+        const resolved = resolveAreaDropdown(w.area);
+        let choice = resolved.choice;
+        let custom = resolved.custom;
+        let newPhoto = w.photoUri || "";
+        const renderEdit = () => {
+          openModal(`
+            <div class="row-between"><div class="h-sm">Edit Artisan Profile</div><button class="icon-btn" id="m-close">${ICONS.x}</button></div>
+            <div class="field"><label for="ew-name">Display Name</label><input id="ew-name" class="input" value="${esc(w.displayName)}" /></div>
+            <div class="field"><label for="ew-price">Starting Price (₦)</label><input id="ew-price" class="input" type="number" min="1000" step="500" value="${w.startingPriceNgn}" /></div>
+            ${renderAbujaDropdown("ew-area", choice, custom, "ew-custom", "Abuja Area")}
+            <div class="field"><label for="ew-about">About</label><textarea id="ew-about" class="textarea">${esc(w.about || "")}</textarea></div>
+            <div class="field">
+              <label class="file-label" for="ew-photo">${ICONS.upload} Change Profile Photo</label>
+              <input id="ew-photo" type="file" accept="image/*" hidden />
+            </div>
+            <div class="field">
+              <label class="file-label" for="ew-past">${ICONS.upload} Add Past Work Photo</label>
+              <input id="ew-past" type="file" accept="image/*" hidden />
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="ew-save">Save Changes</button>
+          `, () => {
+            document.getElementById("m-close").onclick = closeModal;
+            document.getElementById("ew-area").onchange = (ev) => { choice = ev.target.value; renderEdit(); };
+            const ec = document.getElementById("ew-custom");
+            if (ec) ec.oninput = () => { custom = ec.value; };
+            document.getElementById("ew-photo").onchange = async (ev) => {
+              if (ev.target.files?.[0]) { newPhoto = await readImageFile(ev.target.files[0], 480); toast("Photo ready to save."); }
+            };
+            document.getElementById("ew-past").onchange = async (ev) => {
+              if (ev.target.files?.[0]) {
+                const img = await readImageFile(ev.target.files[0], 560);
+                w.pastWorkImages = [...(w.pastWorkImages || []), img];
+                saveDb();
+                toast("Past work photo added!");
+              }
+            };
+            document.getElementById("ew-save").onclick = () => {
+              const areaVal = choice === OTHER_ABUJA_AREA ? custom.trim() : choice;
+              if (!areaVal) return toast("Enter your Abuja area.", "error");
+              w.displayName = document.getElementById("ew-name").value.trim() || w.displayName;
+              w.startingPriceNgn = Math.max(1000, Number(document.getElementById("ew-price").value) || w.startingPriceNgn);
+              w.area = areaVal;
+              w.about = document.getElementById("ew-about").value.trim();
+              w.photoUri = newPhoto;
+              saveDb();
+              closeModal();
+              toast("Profile updated!", "success");
+              render();
+            };
+          });
+        };
+        renderEdit();
+      });
+    }
+
+    const bankForm = document.getElementById("bank-form");
+    if (bankForm) {
+      bankForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const w = myWorkman();
+        if (!w) return;
+        const acct = document.getElementById("bk-acct-num").value.replace(/\D/g, "");
+        if (acct.length !== 10) {
+          toast("Account number must be 10 digits.", "error");
+          return;
+        }
+        w.bankName = document.getElementById("bk-bank").value;
+        w.accountNumber = acct;
+        w.accountName = document.getElementById("bk-acct-name").value.trim();
+        saveDb();
+        toast("Bank account details saved!", "success");
+        render();
+      });
+    }
+
+    const withdrawBtn = document.getElementById("btn-withdraw");
+    if (withdrawBtn) {
+      withdrawBtn.addEventListener("click", () => {
+        const w = myWorkman();
+        if (!w) return;
+        if (!w.accountNumber || !w.bankName) {
+          toast("Please save your Nigerian bank account details first.", "error");
+          return;
+        }
+        const earned = db.bookings.filter(b => b.workmanId === w.id && b.payoutReleased && b.status === "completed").reduce((s, b) => s + resolvedBookingPayout(b), 0);
+        const withdrawn = db.walletTxns.filter(t => t.workmanId === w.id && t.type === "withdrawal").reduce((s, t) => s + (t.amountNgn || 0), 0);
+        const avail = Math.max(0, earned - withdrawn);
+        if (avail <= 0) {
+          toast("No available balance to withdraw yet.", "error");
+          return;
+        }
+        openModal(`
+          <div class="row-between"><div class="h-sm">Withdraw to Bank</div><button class="icon-btn" id="m-close">${ICONS.x}</button></div>
+          <div class="card-soft">
+            <div class="xs muted">Destination Bank</div>
+            <div class="label-strong">${esc(w.bankName)} • ${esc(w.accountNumber)}</div>
+            <div class="xs muted">${esc(w.accountName)}</div>
+          </div>
+          <div class="field">
+            <label for="wd-amt">Amount (Available: ${formatNaira(avail)})</label>
+            <input id="wd-amt" class="input" type="number" min="500" max="${avail}" value="${avail}" />
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="wd-go">Confirm Withdrawal</button>
+        `, () => {
+          document.getElementById("m-close").onclick = closeModal;
+          document.getElementById("wd-go").onclick = () => {
+            const amt = Math.round(Number(document.getElementById("wd-amt").value) || 0);
+            if (amt <= 0 || amt > avail) return toast("Invalid withdrawal amount.", "error");
+            db.walletTxns.push({
+              id: uid("tx"),
+              workmanId: w.id,
+              title: `Withdrawal to ${w.bankName}`,
+              type: "withdrawal",
+              amountNgn: amt,
+              status: "completed",
+              dateLabel: nowLabel(),
+              createdAtMs: Date.now()
+            });
+            saveDb();
+            closeModal();
+            toast(`Withdrawal of ${formatNaira(amt)} queued!`, "success");
+            render();
+          };
+        });
+      });
+    }
+
+    const subProBtn = document.getElementById("btn-sub-pro");
+    if (subProBtn) {
+      subProBtn.addEventListener("click", () => {
+        const w = myWorkman();
+        if (!w || isProActive(w)) return;
+        openModal(`
+          <div class="row-between"><div class="h-sm">Subscribe to Pro Plan</div><button class="icon-btn" id="m-close">${ICONS.x}</button></div>
+          <div class="card-amber stack-sm">
+            <div class="h-sm">₦5,000 / month</div>
+            <div class="tiny">• Unlimited active jobs<br>• Lower 8% commission rate<br>• Verified Pro badge<br>• Priority search boost included</div>
+          </div>
+          <div class="badge badge-gray" style="width:fit-content;">${esc(paystackModeBadge())}</div>
+          <button type="button" class="btn btn-primary btn-block" id="pro-pay-ok">Pay ₦5,000 (Test Success)</button>
+        `, () => {
+          document.getElementById("m-close").onclick = closeModal;
+          document.getElementById("pro-pay-ok").onclick = () => {
+            w.planTier = "pro";
+            w.verified = true;
+            w.proExpiresAtMillis = Date.now() + 30 * 24 * 60 * 60 * 1000;
+            db.payments.push({
+              id: uid("pay"),
+              payerUid: w.ownerId,
+              customerName: w.displayName,
+              workmanId: w.id,
+              workmanName: w.displayName,
+              itemTitle: "Workman Pro Plan (30 Days)",
+              category: "pro_plan",
+              amountNgn: PRICING.PRO_PLAN_PRICE_NGN,
+              commissionNgn: PRICING.PRO_PLAN_PRICE_NGN,
+              bookingFeeNgn: 0,
+              workmanPayoutNgn: 0,
+              method: "paystack_card",
+              reference: `PRO_${Date.now().toString(36).toUpperCase()}`,
+              status: "paid",
+              createdAtMs: Date.now()
+            });
+            saveDb();
+            closeModal();
+            toast("Pro Plan activated for 30 days!", "success");
+            render();
+          };
+        });
+      });
+    }
+
+    const boostBtn = document.getElementById("btn-buy-boost");
+    if (boostBtn) {
+      boostBtn.addEventListener("click", () => {
+        const w = myWorkman();
+        if (!w || isBoostActive(w)) return;
+        openModal(`
+          <div class="row-between"><div class="h-sm">7-Day City Boost</div><button class="icon-btn" id="m-close">${ICONS.x}</button></div>
+          <div class="card-emerald stack-sm">
+            <div class="h-sm">₦2,000 for 7 days</div>
+            <div class="tiny">Get priority ranking across Abuja search results and a Boosted badge.</div>
+          </div>
+          <div class="badge badge-gray" style="width:fit-content;">${esc(paystackModeBadge())}</div>
+          <button type="button" class="btn btn-primary btn-block" id="bst-pay-ok">Pay ₦2,000 (Test Success)</button>
+        `, () => {
+          document.getElementById("m-close").onclick = closeModal;
+          document.getElementById("bst-pay-ok").onclick = () => {
+            w.boosted = true;
+            w.boostExpiresAtMillis = Date.now() + 7 * 24 * 60 * 60 * 1000;
+            db.payments.push({
+              id: uid("pay"),
+              payerUid: w.ownerId,
+              customerName: w.displayName,
+              workmanId: w.id,
+              workmanName: w.displayName,
+              itemTitle: "7-Day City Boost",
+              category: "boost",
+              amountNgn: PRICING.BOOST_PRICE_NGN,
+              commissionNgn: PRICING.BOOST_PRICE_NGN,
+              bookingFeeNgn: 0,
+              workmanPayoutNgn: 0,
+              method: "paystack_card",
+              reference: `BST_${Date.now().toString(36).toUpperCase()}`,
+              status: "paid",
+              createdAtMs: Date.now()
+            });
+            saveDb();
+            closeModal();
+            toast("7-Day Boost activated!", "success");
+            render();
+          };
+        });
+      });
+    }
+
+    // Workman Job Actions
+    document.querySelectorAll("[data-job-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const act = btn.getAttribute("data-job-action");
+        const b = db.bookings.find(x => x.id === btn.getAttribute("data-job-id"));
+        const w = myWorkman();
+        if (!b || !w) return;
+        if (act === "accept") {
+          const activeCount = db.bookings.filter(x => x.workmanId === w.id && (x.status === "accepted" || x.status === "in_progress")).length;
+          if (!isProActive(w) && activeCount >= PRICING.FREE_MAX_ACTIVE_JOBS) {
+            toast(`Free Plan limit: max ${PRICING.FREE_MAX_ACTIVE_JOBS} active jobs. Upgrade to Pro for unlimited jobs.`, "error");
+            return;
+          }
+          b.status = "accepted";
+          toast("Job accepted!", "success");
+        } else if (act === "reject") {
+          b.status = "cancelled";
+          if (b.paymentStatus === "paid") b.paymentStatus = "refunded";
+          toast("Job declined.");
+        } else if (act === "start") {
+          b.status = "in_progress";
+          toast("Job marked In Progress.");
+        } else if (act === "complete") {
+          releaseBookingPayout(b);
+          toast(`Completed! ${formatNaira(resolvedBookingPayout(b))} credited to your wallet.`, "success");
+        }
+        saveDb();
+        render();
+      });
+    });
+
+    // ADMIN LOGIN
+    const toggleAdmPw = document.getElementById("toggle-adm-pw");
+    if (toggleAdmPw) toggleAdmPw.addEventListener("click", () => { ui.adminShowPw = !ui.adminShowPw; render(); });
+
+    const admLoginForm = document.getElementById("admin-login-form");
+    if (admLoginForm) {
+      admLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("adm-email").value.trim().toLowerCase();
+        const pw = document.getElementById("adm-pw").value;
+        if (email !== ADMIN_EMAIL) {
+          toast(`Only ${ADMIN_EMAIL} can access Admin.`, "error");
+          return;
+        }
+        if (!adminAuth.hash) {
+          const pw2 = document.getElementById("adm-pw-confirm").value;
+          if (pw.length < ADMIN_MIN_PW) return toast(`Password must be at least ${ADMIN_MIN_PW} characters.`, "error");
+          if (pw !== pw2) return toast("Passwords do not match.", "error");
+          const salt = randomSalt();
+          const hash = await hashPassword(pw, salt);
+          saveAdminAuth({ email: ADMIN_EMAIL, salt, hash });
+          ui.adminLoggedIn = true;
+          toast("Admin password created & logged in!", "success");
+          setRoute("admin");
+        } else {
+          const hash = await hashPassword(pw, adminAuth.salt);
+          if (hash !== adminAuth.hash) {
+            toast("Incorrect admin password.", "error");
+            return;
+          }
+          ui.adminLoggedIn = true;
+          toast("Welcome to Admin Control Panel.", "success");
+          setRoute("admin");
+        }
+      });
+    }
+
+    // ADMIN DASHBOARD
+    const admLogoutBtn = document.getElementById("btn-admin-logout");
+    if (admLogoutBtn) {
+      admLogoutBtn.addEventListener("click", () => {
+        ui.adminLoggedIn = false;
+        toast("Logged out of Admin.");
+        setRoute("home");
+      });
+    }
+
+    document.querySelectorAll("[data-adm-tab]").forEach(btn => {
+      btn.addEventListener("click", () => { ui.adminTab = btn.getAttribute("data-adm-tab"); render(); });
+    });
+
+    document.querySelectorAll("[data-adm-wm]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const w = db.workmen.find(x => x.id === btn.getAttribute("data-wm-id"));
+        if (!w) return;
+        const st = btn.getAttribute("data-adm-wm");
+        w.approvalStatus = st;
+        if (st === "approved") w.verified = true;
+        saveDb();
+        toast(`${w.displayName} marked ${st}.`, "success");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-resolve-dispute]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const b = db.bookings.find(x => x.id === btn.getAttribute("data-bk-id"));
+        if (!b) return;
+        if (btn.getAttribute("data-resolve-dispute") === "complete") {
+          releaseBookingPayout(b);
+          toast("Dispute resolved: released payout to workman.", "success");
+        } else {
+          b.status = "cancelled";
+          b.paymentStatus = "refunded";
+          toast("Dispute resolved: customer refunded.");
+        }
+        saveDb();
+        render();
+      });
+    });
+
+    const admPsForm = document.getElementById("adm-paystack-form");
+    if (admPsForm) {
+      admPsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const keyInput = document.getElementById("adm-ps-key");
+        const val = keyInput.value.trim();
+        if (!val.startsWith("pk_test_") && !val.startsWith("pk_live_")) {
+          toast("Key must start with pk_test_ or pk_live_.", "error");
+          return;
+        }
+        db.paystack.mode = val.startsWith("pk_live_") ? "live" : "test";
+        db.paystack.hasCustomKey = true;
+        db.paystack.keyHash = await hashPassword(val, randomSalt()); // never store/show raw key
+        keyInput.value = "";
+        saveDb();
+        toast(`Paystack updated (${paystackModeBadge()}).`, "success");
+        render();
+      });
+    }
+
+    const psResetBtn = document.getElementById("btn-ps-reset");
+    if (psResetBtn) {
+      psResetBtn.addEventListener("click", () => {
+        db.paystack = { mode: "test", hasCustomKey: false, keyHash: "" };
+        saveDb();
+        toast("Restored Test Mode Active.");
+        render();
+      });
+    }
+
+    const admPwForm = document.getElementById("adm-pw-change-form");
+    if (admPwForm) {
+      admPwForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const oldPw = document.getElementById("adm-old-pw").value;
+        const newPw = document.getElementById("adm-new-pw").value;
+        const newPw2 = document.getElementById("adm-new-pw2").value;
+        const check = await hashPassword(oldPw, adminAuth.salt);
+        if (check !== adminAuth.hash) return toast("Current password is incorrect.", "error");
+        if (newPw.length < ADMIN_MIN_PW) return toast(`New password must be at least ${ADMIN_MIN_PW} characters.`, "error");
+        if (newPw !== newPw2) return toast("New passwords do not match.", "error");
+        const salt = randomSalt();
+        const hash = await hashPassword(newPw, salt);
+        saveAdminAuth({ email: ADMIN_EMAIL, salt, hash });
+        toast("Admin password updated!", "success");
+        render();
+      });
+    }
+  }
+
+  function releaseBookingPayout(b) {
+    b.status = "completed";
+    if (!b.payoutReleased && b.paymentStatus === "paid") {
+      b.payoutReleased = true;
+      const payout = resolvedBookingPayout(b);
+      db.walletTxns.push({
+        id: uid("tx"),
+        workmanId: b.workmanId,
+        title: `Completed job — ${b.customerName}`,
+        type: "earning",
+        amountNgn: payout,
+        status: "completed",
+        dateLabel: nowLabel(),
+        createdAtMs: Date.now()
+      });
+      const w = db.workmen.find(x => x.id === b.workmanId);
+      if (w) w.jobsDone = (w.jobsDone || 0) + 1;
+    }
+    saveDb();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
